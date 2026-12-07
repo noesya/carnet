@@ -22,25 +22,6 @@ class User < ApplicationRecord
           :omniauthable,
           omniauth_providers: [:saml]
 
-  belongs_to :person, optional: true
-
-  has_and_belongs_to_many :people_in_circle,
-                          class_name: 'Person',
-                          foreign_key: :user_id
-  has_many :google_contacts,
-            dependent: :destroy
-  has_many :people_imported,
-            -> { distinct }, 
-            class_name: 'Person',
-            through: :google_contacts,
-            source: :person
-  has_many :interactions, dependent: :destroy
-  has_many :people_with_interactions,
-            -> { distinct }, 
-            class_name: 'Person',
-            through: :interactions,
-            source: :person
-
   scope :ordered, -> { order(:last_name, :first_name)}
 
   def self.from_omniauth(auth)
@@ -51,20 +32,6 @@ class User < ApplicationRecord
     user.last_name = auth.info.last_name if auth.info.last_name.present?
     user.save
     user
-  end
-
-  def person_in_my_circle?(person)
-    people_in_circle.where(id: person.id).exists?
-  end
-
-  def add(person)
-    return if person_in_my_circle?(person)
-    people_in_circle << person
-  end
-
-  def remove(person)
-    return unless person_in_my_circle?(person)
-    people_in_circle.delete(person)
   end
 
   def to_s
