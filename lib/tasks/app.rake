@@ -19,7 +19,6 @@ namespace :app do
         sh 'tar zxvf db/scalingo-dump.tar.gz -C db/' # Extract the new backup archive
         sh 'rm db/scalingo-dump.tar.gz' # Remove the backup archive
         sh 'mv db/*.pgsql db/latest.dump' # Rename the backup file
-        return
         sh 'DISABLE_DATABASE_ENVIRONMENT_CHECK=1 bundle exec rails db:drop'
         sh 'bundle exec rails db:create'
         begin

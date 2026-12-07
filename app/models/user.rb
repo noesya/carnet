@@ -21,6 +21,7 @@
 class User < ApplicationRecord
   devise  :database_authenticatable,
           :rememberable,
+          # :registerable,
           :omniauthable,
           omniauth_providers: [:saml]
 
