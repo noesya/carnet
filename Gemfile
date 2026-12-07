@@ -2,7 +2,6 @@ source "https://rubygems.org"
 
 ruby "4.0.10"
 
-gem "activestorage-scaleway-service", "~> 1.1"
 gem "autoprefixer-rails", "~> 10.6"
 gem "bootsnap", require: false
 gem "bootstrap", "~> 5.3"

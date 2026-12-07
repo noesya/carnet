@@ -50,9 +50,7 @@ module Carnet
 
     config.i18n.default_locale = :fr
 
-    # Need for +repage, because of https://github.com/rails/rails/commit/b2ab8dd3a4a184f3115e72b55c237c7b66405bd9
-    config.active_storage.supported_image_processing_methods = ["+"]
-    config.active_storage.service_urls_expire_in = 1.hour
+    config.active_storage.variant_processor = :disabled
 
     config.generators do |generate|
       generate.assets false
