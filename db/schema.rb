@@ -10,52 +10,24 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_05_171243) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_07_085018) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
-  create_table "active_storage_attachments", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
-    t.uuid "blob_id", null: false
-    t.datetime "created_at", null: false
-    t.string "name", null: false
-    t.uuid "record_id", null: false
-    t.string "record_type", null: false
-    t.index ["blob_id"], name: "index_active_storage_attachments_on_blob_id"
-    t.index ["record_type", "record_id", "name", "blob_id"], name: "index_active_storage_attachments_uniqueness", unique: true
-  end
-
-  create_table "active_storage_blobs", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
-    t.bigint "byte_size", null: false
-    t.string "checksum"
-    t.string "content_type"
-    t.datetime "created_at", null: false
-    t.string "filename", null: false
-    t.string "key", null: false
-    t.text "metadata"
-    t.string "service_name", null: false
-    t.index ["key"], name: "index_active_storage_blobs_on_key", unique: true
-  end
-
-  create_table "active_storage_variant_records", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
-    t.uuid "blob_id", null: false
-    t.string "variation_digest", null: false
-    t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
-  end
-
   create_table "good_job_batches", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
-    t.integer "callback_priority"
-    t.text "callback_queue_name"
     t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.text "description"
-    t.datetime "discarded_at"
-    t.datetime "enqueued_at"
-    t.datetime "finished_at"
-    t.datetime "jobs_finished_at"
-    t.text "on_discard"
+    t.jsonb "serialized_properties"
     t.text "on_finish"
     t.text "on_success"
-    t.jsonb "serialized_properties"
-    t.datetime "updated_at", null: false
+    t.text "on_discard"
+    t.text "callback_queue_name"
+    t.integer "callback_priority"
+    t.datetime "enqueued_at"
+    t.datetime "discarded_at"
+    t.datetime "finished_at"
+    t.datetime "jobs_finished_at"
     t.index ["created_at", "id"], name: "index_good_job_batches_on_created_at_and_id", order: :desc
     t.index ["finished_at"], name: "index_good_job_batches_on_finished_at", where: "(finished_at IS NOT NULL)"
   end
@@ -74,19 +46,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_05_171243) do
   end
 
   create_table "good_job_executions", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
-    t.uuid "active_job_id", null: false
     t.datetime "created_at", null: false
-    t.interval "duration"
-    t.text "error"
-    t.text "error_backtrace", array: true
-    t.integer "error_event", limit: 2
-    t.datetime "finished_at"
-    t.text "job_class"
-    t.uuid "process_id"
-    t.text "queue_name"
-    t.datetime "scheduled_at"
-    t.jsonb "serialized_params"
     t.datetime "updated_at", null: false
+    t.uuid "active_job_id", null: false
+    t.text "job_class"
+    t.text "queue_name"
+    t.jsonb "serialized_params"
+    t.datetime "scheduled_at"
+    t.datetime "finished_at"
+    t.text "error"
+    t.integer "error_event", limit: 2
+    t.text "error_backtrace", array: true
+    t.uuid "process_id"
+    t.interval "duration"
     t.index ["active_job_id", "created_at"], name: "index_good_job_executions_on_active_job_id_and_created_at"
     t.index ["created_at"], name: "index_good_job_executions_on_created_at"
     t.index ["process_id", "created_at"], name: "index_good_job_executions_on_process_id_and_created_at"
@@ -95,44 +67,44 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_05_171243) do
 
   create_table "good_job_processes", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.datetime "created_at", null: false
-    t.integer "lock_type", limit: 2
-    t.jsonb "state"
     t.datetime "updated_at", null: false
+    t.jsonb "state"
+    t.integer "lock_type", limit: 2
   end
 
   create_table "good_job_settings", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.datetime "created_at", null: false
-    t.text "key"
     t.datetime "updated_at", null: false
+    t.text "key"
     t.jsonb "value"
     t.index ["key"], name: "index_good_job_settings_on_key", unique: true
   end
 
   create_table "good_jobs", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
-    t.uuid "active_job_id"
-    t.uuid "batch_callback_id"
-    t.uuid "batch_id"
-    t.text "concurrency_key"
-    t.datetime "created_at", null: false
-    t.datetime "cron_at"
-    t.text "cron_key"
-    t.text "error"
-    t.integer "error_event", limit: 2
-    t.integer "executions_count"
-    t.datetime "finished_at"
-    t.boolean "is_discrete"
-    t.text "job_class"
-    t.text "labels", array: true
-    t.integer "lock_type", limit: 2
-    t.datetime "locked_at"
-    t.uuid "locked_by_id"
-    t.datetime "performed_at"
-    t.integer "priority"
     t.text "queue_name"
-    t.uuid "retried_good_job_id"
-    t.datetime "scheduled_at"
+    t.integer "priority"
     t.jsonb "serialized_params"
+    t.datetime "scheduled_at"
+    t.datetime "performed_at"
+    t.datetime "finished_at"
+    t.text "error"
+    t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.uuid "active_job_id"
+    t.text "concurrency_key"
+    t.text "cron_key"
+    t.uuid "retried_good_job_id"
+    t.datetime "cron_at"
+    t.uuid "batch_id"
+    t.uuid "batch_callback_id"
+    t.boolean "is_discrete"
+    t.integer "executions_count"
+    t.text "job_class"
+    t.integer "error_event", limit: 2
+    t.text "labels", array: true
+    t.uuid "locked_by_id"
+    t.datetime "locked_at"
+    t.integer "lock_type", limit: 2
     t.index ["active_job_id", "created_at"], name: "index_good_jobs_on_active_job_id_and_created_at"
     t.index ["batch_callback_id"], name: "index_good_jobs_on_batch_callback_id", where: "(batch_callback_id IS NOT NULL)"
     t.index ["batch_callback_id"], name: "index_good_jobs_on_batch_callback_id_unfinished", where: "((batch_callback_id IS NOT NULL) AND (finished_at IS NULL))"
@@ -161,95 +133,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_05_171243) do
     t.index ["scheduled_at"], name: "index_good_jobs_on_scheduled_at", where: "(finished_at IS NULL)"
   end
 
-  create_table "interactions", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
-    t.datetime "created_at", null: false
-    t.text "description"
-    t.string "external_url"
-    t.integer "kind", null: false
-    t.datetime "occurred_at", null: false
-    t.uuid "person_id", null: false
-    t.string "source_id"
-    t.string "title"
-    t.datetime "updated_at", null: false
-    t.uuid "user_id", null: false
-    t.index ["occurred_at"], name: "index_interactions_on_occurred_at"
-    t.index ["person_id"], name: "index_interactions_on_person_id"
-    t.index ["user_id", "person_id", "source_id"], name: "index_interactions_on_user_id_and_person_id_and_source_id", unique: true, where: "(source_id IS NOT NULL)"
-    t.index ["user_id"], name: "index_interactions_on_user_id"
-  end
-
-  create_table "people", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
-    t.string "company"
-    t.datetime "created_at", null: false
-    t.string "first_name"
-    t.boolean "hidden", default: false, null: false
-    t.string "job_title"
-    t.datetime "last_interaction_at"
-    t.string "last_name"
-    t.integer "source"
-    t.datetime "updated_at", null: false
-  end
-
-  create_table "people_users", id: false, force: :cascade do |t|
-    t.uuid "person_id", null: false
-    t.uuid "user_id", null: false
-    t.index ["user_id", "person_id"], name: "index_people_users_on_user_id_and_person_id"
-  end
-
-  create_table "person_emails", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
-    t.datetime "created_at", null: false
-    t.boolean "obsolete", default: false, null: false
-    t.uuid "person_id", null: false
-    t.datetime "updated_at", null: false
-    t.string "value"
-    t.index ["person_id"], name: "index_person_emails_on_person_id"
-  end
-
-  create_table "person_phones", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
-    t.string "canonical"
-    t.datetime "created_at", null: false
-    t.boolean "obsolete", default: false, null: false
-    t.uuid "person_id", null: false
-    t.datetime "updated_at", null: false
-    t.string "value"
-    t.index ["person_id"], name: "index_person_phones_on_person_id"
-  end
-
-  create_table "user_google_contacts", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
-    t.datetime "created_at", null: false
-    t.uuid "person_id", null: false
-    t.string "resource_name", null: false
-    t.datetime "updated_at", null: false
-    t.uuid "user_id", null: false
-    t.index ["person_id"], name: "index_user_google_contacts_on_person_id"
-    t.index ["user_id"], name: "index_user_google_contacts_on_user_id"
-  end
-
   create_table "users", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
-    t.datetime "calendar_synced_at"
-    t.datetime "created_at", null: false
     t.string "email", default: "", null: false
     t.string "encrypted_password", default: "", null: false
-    t.string "first_name"
-    t.string "last_name"
-    t.datetime "mail_synced_at"
-    t.uuid "person_id"
-    t.datetime "remember_created_at"
-    t.datetime "reset_password_sent_at"
     t.string "reset_password_token"
+    t.datetime "reset_password_sent_at"
+    t.datetime "remember_created_at"
+    t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["email"], name: "index_users_on_email", unique: true
-    t.index ["person_id"], name: "index_users_on_person_id"
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
-
-  add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
-  add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
-  add_foreign_key "interactions", "people"
-  add_foreign_key "interactions", "users"
-  add_foreign_key "person_emails", "people"
-  add_foreign_key "person_phones", "people"
-  add_foreign_key "user_google_contacts", "people"
-  add_foreign_key "user_google_contacts", "users"
-  add_foreign_key "users", "people"
 end
