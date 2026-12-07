@@ -60,5 +60,7 @@ module Carnet
     end
 
     config.sass.preferred_syntax = :sass
+
+    config.good_job.dequeue_query_sort = :scheduled_at
   end
 end
