@@ -1,0 +1,7 @@
+<h1><%= @note %></h1>
+<%= sanitize @note.text_html %>
+
+<div>
+  <%= link_to "Modifier", edit_note_path(@note), class: "btn btn-primary" %>
+  <%= link_to "Supprimer", @note, method: :delete, class: "btn btn-danger" %>
+</div>

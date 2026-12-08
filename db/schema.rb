@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_08_104034) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_08_111803) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -155,6 +155,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_104034) do
     t.index ["scheduled_at"], name: "index_good_jobs_on_scheduled_at", where: "(finished_at IS NULL)"
   end
 
+  create_table "notes", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "user_id", null: false
+    t.uuid "action_id", null: false
+    t.uuid "cycle_id", null: false
+    t.text "text"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["action_id"], name: "index_notes_on_action_id"
+    t.index ["cycle_id"], name: "index_notes_on_cycle_id"
+    t.index ["user_id"], name: "index_notes_on_user_id"
+  end
+
   create_table "users", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.string "email", default: "", null: false
     t.string "encrypted_password", default: "", null: false
@@ -170,4 +182,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_104034) do
   end
 
   add_foreign_key "actions", "users"
+  add_foreign_key "notes", "actions"
+  add_foreign_key "notes", "cycles"
+  add_foreign_key "notes", "users"
 end

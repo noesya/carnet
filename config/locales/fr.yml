@@ -2,9 +2,6 @@ fr:
   true: Oui
   false: Non
   activerecord:
-    models:
-      action: "Action"
-      user: "Utilisateurice"
     attributes:
       action:
         kind: "Type"
@@ -13,6 +10,11 @@ fr:
         occurred_at: "Date"
         title: "Titre"
         description: "Description"
+      note:
+        action: action
+        cycle: Cycle
+        text: Texte
+        user: Utilisateurice
     values:
       action:
         duration_in_hours: 

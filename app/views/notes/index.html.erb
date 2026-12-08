@@ -1,0 +1,13 @@
+<% content_for :title, "Notes" %>
+
+<h1>Notes</h1>
+
+<div id="notes">
+  <% @notes.each do |note| %>
+    <p>
+      <%= link_to note, note %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "Nouvelle note", new_note_path, class: "btn btn-primary" %>
