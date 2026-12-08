@@ -1,9 +1,11 @@
 <% content_for :title, "Actions" %>
 
+<h1>Actions</h1>
+
 <% @actions.each do |action| %>
   <p>
     <%= link_to action, action %>
   </p>
 <% end %>
 
-<%= link_to "Nouvelle action", new_action_path %>
+<%= link_to "Nouvelle action", new_action_path, class: "btn btn-primary" %>

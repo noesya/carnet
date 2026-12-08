@@ -1,0 +1,24 @@
+<% content_for :title, "Cycles" %>
+
+<h1>Cycles</h1>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Titre</th>
+      <th>Code</th>
+      <th>Actif ?</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @cycles.each do |cycle| %>
+      <tr>
+        <td><%= link_to cycle, cycle %></td>
+        <td><%= cycle.identifier %></td>
+        <td><%= t cycle.active %></td>
+      </p>
+    <% end %>
+  </tbody>
+</table>
+
+<%= link_to "Nouveau cycle", new_cycle_path, class: "btn btn-primary" %>

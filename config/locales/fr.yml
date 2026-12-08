@@ -1,4 +1,6 @@
 fr:
+  true: Oui
+  false: Non
   activerecord:
     models:
       action: "Action"

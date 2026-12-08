@@ -1,5 +1,6 @@
 <%= @action %>
 
-<br>
-<%= link_to "Modifier", edit_action_path(@action), class: 'btn btn-primary' %>
-<%= link_to "Supprimer", @action, method: :delete, class: 'btn btn-danger' %>
+<div>
+  <%= link_to "Modifier", edit_action_path(@action), class: 'btn btn-primary' %>
+  <%= link_to "Supprimer", @action, method: :delete, class: 'btn btn-danger' %>
+</div>

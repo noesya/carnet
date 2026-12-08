@@ -1,0 +1,25 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+# == Schema Information
+#
+# Table name: cycles
+#
+#  id          :uuid             not null, primary key
+#  active      :boolean
+#  description :text
+#  identifier  :string
+#  title       :string
+#  created_at  :datetime         not null
+#  updated_at  :datetime         not null
+#
+one:
+  title: MyString
+  description: MyText
+  identifier: MyString
+  active: false
+
+two:
+  title: MyString
+  description: MyText
+  identifier: MyString
+  active: false
