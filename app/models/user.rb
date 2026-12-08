@@ -20,8 +20,8 @@
 #
 class User < ApplicationRecord
   devise  :database_authenticatable,
+          # :registerable, # Pour créer un compte en local, sans SSO
           :rememberable,
-          # :registerable,
           :omniauthable,
           omniauth_providers: [:saml]
 

@@ -1,0 +1,26 @@
+<%# "action" est réservé par Rails pour le nom de l'action du contrôleur. %>
+<%= simple_form_for(@action, as: :action_record) do |f| %>
+  <%= f.error_notification %>
+  <%= f.error_notification message: f.object.errors[:base].to_sentence if f.object.errors[:base].present? %>
+
+  <div class="form-inputs">
+    <div class="row">
+      <div class="col-4">
+        <%= f.input :kind, collection: Action.kind_options, include_blank: false %>
+      </div>
+      <div class="col-4">
+        <%= f.input :occurred_at, html5: true %>
+      </div>
+      <div class="col-4">
+        <%= f.input :duration_in_hours, collection: Action.duration_options, include_blank: false %>
+      </div>
+    </div>
+    <%= f.input :title %>
+    <%= f.input :description %>
+    <%= f.input :url %>
+  </div>
+
+  <div class="form-actions">
+    <%= f.button :submit %>
+  </div>
+<% end %>

@@ -1,33 +1,30 @@
 fr:
-  please_clean_us:
-    one: 1 personne à nettoyer
-    other: "%{count} personnes à nettoyer"
   activerecord:
     models:
-      interaction: "Interaction"
-      person: "Personne"
+      action: "Action"
+      user: "Utilisateurice"
     attributes:
-      interaction:
+      action:
         kind: "Type"
+        duration_in_hours: "Durée (en heures)"
         user: "Avec"
         occurred_at: "Date"
         title: "Titre"
         description: "Description"
-        person: "Personne"
-      person:
-        company: "Entreprise"
-        first_name: "Prénom"
-        hidden: "Masqué"
-        job_title: "Fonction"
-        last_name: "Nom"
     values:
-      interaction:
+      action:
+        duration_in_hours: 
+          1: Une heure
+          2: Deux heures
+          4: Une demi-journée
+          8: Une journée
         kind:
           call: "Appel"
           calendar_event: "Rendez-vous"
           email: "Email"
           irl: "Rencontre IRL"
           linkedin: "LinkedIn"
+          git_commit: "Commit Git"
   helpers:
     submit:
       create: "Enregistrer"

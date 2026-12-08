@@ -1,0 +1,9 @@
+<% content_for :title, "Actions" %>
+
+<% @actions.each do |action| %>
+  <p>
+    <%= link_to action, action %>
+  </p>
+<% end %>
+
+<%= link_to "Nouvelle action", new_action_path %>
