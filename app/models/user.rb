@@ -29,6 +29,7 @@ class User < ApplicationRecord
   scope :ordered, -> { order(:last_name, :first_name)}
 
   has_many :actions, dependent: :destroy
+  has_many :notes, dependent: :destroy
 
   def self.from_omniauth(auth)
     user = User.where(email: auth.uid.downcase).first_or_initialize do |u|

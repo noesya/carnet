@@ -48,6 +48,8 @@ class Action < ApplicationRecord
     irl: 4,
     git_commit: 5
   }
+  
+  has_many :notes
 
   validates :kind, :title, presence: true
   validates :occurred_at, presence: true

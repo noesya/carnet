@@ -14,6 +14,8 @@ class Cycle < ApplicationRecord
 
   validates :title, :identifier, presence: true
 
+  has_many :notes, dependent: :destroy
+
   def description_html
     markdown.render description
   end
