@@ -3,6 +3,7 @@
 # Table name: users
 #
 #  id                     :uuid             not null, primary key
+#  calendar_synced_at     :datetime
 #  email                  :string           default(""), not null
 #  encrypted_password     :string           default(""), not null
 #  first_name             :string
@@ -26,6 +27,8 @@ class User < ApplicationRecord
           omniauth_providers: [:saml]
 
   scope :ordered, -> { order(:last_name, :first_name)}
+
+  has_many :actions, dependent: :destroy
 
   def self.from_omniauth(auth)
     user = User.where(email: auth.uid.downcase).first_or_initialize do |u|

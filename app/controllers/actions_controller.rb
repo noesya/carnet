@@ -3,7 +3,9 @@ class ActionsController < ApplicationController
 
   # GET /actions or /actions.json
   def index
-    @actions = Action.all
+    @actions = Action.sorted_by(params[:sort], params[:direction])
+                     .includes(:user)
+                     .page(params[:page])
   end
 
   # GET /actions/1 or /actions/1.json

@@ -1,7 +1,7 @@
 require 'google/apis/calendar_v3'
 
 class Sync::Calendar < Sync::Base
-  EVENT_FIELDS = 'items(id,summary,htmlLink,status,start,attendees,recurringEventId),nextPageToken'
+  EVENT_FIELDS = 'items(id,summary,htmlLink,status,start,recurringEventId),nextPageToken'
 
   def sync
     started_at = Time.current
@@ -13,15 +13,12 @@ class Sync::Calendar < Sync::Base
     events.each_with_index do |event, index|
       next if event.status == "cancelled"
       next if event.recurring_event_id.present?
+      next if event.id.blank?
 
       occurred_at = event_time(event)
       next if occurred_at.nil?
 
-      attendees(event).each do |attendee|
-        person = find_or_create_person(attendee)
-        next if person.user.present?
-        register_interaction(person, event, occurred_at)
-      end
+      register_action(event, occurred_at)
 
       log("#{index + 1}/#{total} processed") if (index + 1) % 100 == 0
     end
@@ -32,26 +29,13 @@ class Sync::Calendar < Sync::Base
 
   protected
 
-  def attendees(event)
-    (event.attendees || []).reject do |attendee|
-      attendee.email.blank? ||
-      attendee.resource ||
-      attendee.self ||
-      internal?(attendee.email)
-    end
-  end
-
-  def find_or_create_person(attendee)
-    first_name, last_name = (attendee.display_name || "").strip.split(" ", 2)
-    Person.find_or_create_by_email(attendee.email, first_name: first_name, last_name: last_name, source: :calendar)
-  end
-
-  def register_interaction(person, event, occurred_at)
-    person.interactions.find_or_create_by(user: user, source_id: event.id) do |interaction|
-      interaction.kind = :calendar_event
-      interaction.occurred_at = occurred_at
-      interaction.title = event.summary
-      interaction.external_url = event.html_link
+  # Une action par événement, rattachée à l'utilisateur. source_id (id Google)
+  # rend le sync idempotent : relancer ne crée pas de doublon.
+  def register_action(event, occurred_at)
+    user.actions.find_or_create_by(kind: :calendar_event, source_id: event.id) do |action|
+      action.title = event.summary.presence || "Événement"
+      action.occurred_at = occurred_at
+      action.url = event.html_link
     end
   end
 
