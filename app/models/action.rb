@@ -4,7 +4,7 @@
 #
 #  id                :uuid             not null, primary key
 #  description       :text
-#  duration_in_hours :integer
+#  duration_in_hours :integer          default(1), not null
 #  kind              :integer          default("call")
 #  occurred_at       :datetime
 #  title             :string
@@ -24,21 +24,8 @@
 #  fk_rails_...  (user_id => users.id)
 #
 class Action < ApplicationRecord
-  DURATIONS = [
-    1,
-    2,
-    4,
-    8
-  ]
-
-  SORTABLE_COLUMNS = {
-    "occurred_at" => "desc",
-    "kind" => "asc",
-    "title" => "asc",
-    "duration_in_hours" => "desc"
-  }.freeze
-
   belongs_to :user
+  has_many :notes, dependent: :destroy
 
   enum :kind, {
     call: 0,
@@ -48,27 +35,14 @@ class Action < ApplicationRecord
     irl: 4,
     git_commit: 5
   }
-  
-  has_many :notes
 
   validates :kind, :title, presence: true
   validates :occurred_at, presence: true
+  validates :duration_in_hours, numericality: { only_integer: true, greater_than_or_equal_to: 1 }
 
   scope :ordered, -> { order(occurred_at: :desc) }
-
-  def self.sorted_by(column, direction = nil)
-    column = column.to_s
-    column = "occurred_at" unless SORTABLE_COLUMNS.key?(column)
-
-    direction = direction.to_s
-    direction = SORTABLE_COLUMNS.fetch(column) unless %w[asc desc].include?(direction)
-
-    order(arel_table[column].public_send(direction).nulls_last)
-  end
-
-  def kind_label
-    I18n.t(kind, scope: "activerecord.values.action.kind", default: kind.humanize)
-  end
+  scope :on_date, ->(date) { where(occurred_at: date.all_day) }
+  scope :on_day, ->(day) { on_date(day.date) }
 
   def self.kind_options
     kinds.keys.map do |kind|
@@ -77,11 +51,16 @@ class Action < ApplicationRecord
     end
   end
 
-  def self.duration_options
-    DURATIONS.map do |duration|
-      label = I18n.t("activerecord.values.action.duration_in_hours.#{duration}")
-      [ label, duration ]
-    end
+  def kind_label
+    I18n.t(kind, scope: "activerecord.values.action.kind", default: kind.humanize)
+  end
+
+  def duration_label
+    "#{duration_in_hours} h"
+  end
+  
+  def day
+    @day ||= Day.new(occurred_at.to_date)
   end
 
   def to_s

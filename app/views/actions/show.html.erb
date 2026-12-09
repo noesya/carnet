@@ -1,36 +1,17 @@
 <% content_for :title, @action.title.presence || "Action" %>
-
-<div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
-  <div>
-    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
-      <span class="badge rounded-pill text-bg-light border fw-normal"><%= @action.kind_label %></span>
-      <% if @action.occurred_at %>
-        <span class="text-muted"><%= l @action.occurred_at, format: :long %></span>
-      <% end %>
-    </div>
-    <h1 class="mb-0"><%= @action.title.presence || "(sans titre)" %></h1>
-  </div>
-  <div class="d-flex flex-wrap gap-2">
-    <%= link_to "Modifier", edit_action_path(@action), class: "btn btn-primary" %>
-    <%= link_to "Supprimer", @action,
-                method: :delete,
-                class: "btn btn-outline-danger",
-                data: { confirm: "Supprimer cette action ?" } %>
-  </div>
-</div>
-
-<% if @action.description.present? %>
-  <section class="mb-4">
-    <h2 class="h5">Description</h2>
-    <div class="border rounded p-3 bg-light text-break">
-      <%= simple_format @action.description %>
-    </div>
-  </section>
+<% content_for :action_bar do %>
+  <%= link_to "Modifier", edit_action_path(@action), class: "btn btn-light" %>
 <% end %>
 
-<dl class="row mb-0">
+<dl class="row">
+  <dt class="col-sm-3">Type</dt>
+  <dd class="col-sm-9"><%= @action.kind_label %></dd>
+
+  <dt class="col-sm-3">Date</dt>
+  <dd class="col-sm-9"><%= l @action.occurred_at, format: :long %></dd>
+
   <dt class="col-sm-3">Durée</dt>
-  <dd class="col-sm-9"><%= @action.duration_in_hours.present? ? "#{@action.duration_in_hours} h" : "—" %></dd>
+  <dd class="col-sm-9"><%= @action.duration_label %></dd>
 
   <dt class="col-sm-3">Utilisateurice</dt>
   <dd class="col-sm-9"><%= link_to @action.user, @action.user %></dd>
@@ -39,19 +20,28 @@
   <dd class="col-sm-9">
     <% if @action.url.present? %>
       <%= link_to truncate(@action.url, length: 80), @action.url, target: "_blank", rel: "noopener noreferrer", class: "text-break" %>
-    <% else %>
-      —
     <% end %>
   </dd>
+
+  <% if @action.description.present? %>
+    <dt class="col-sm-3">Description</dt>
+    <dd class="col-sm-9"><%= simple_format @action.description %></dd>
+  <% end %>
 </dl>
 
-<p class="text-muted small mt-4 mb-0">
-  Ajoutée le <%= l @action.created_at, format: :short %>
-  <% if @action.updated_at > @action.created_at %>
-    · Modifiée le <%= l @action.updated_at, format: :short %>
-  <% end %>
-</p>
+<h2 class="mt-5 mb-4">Prise de notes</h2>
 
-<div class="mt-4">
-  <%= link_to "← Retour aux actions", actions_path, class: "text-decoration-none" %>
-</div>
+<% @cycles.each do |cycle| %>
+  <% note = @action.notes.where(cycle: cycle, user: @action.user).first %>
+  <% if note.present? || cycle.active %>
+    <div class="row mb-5">
+      <div class="col-lg-6">
+        <h3><%= link_to cycle, cycle, class: 'text-decoration-none' %></h3>
+        <span class="badge rounded-pill text-bg-light border fw-normal"><%= cycle.identifier %></span>
+      </div>
+      <div class="col-lg-6">
+        <%= render 'notes/edit_or_create', note: note, action: @action, cycle: cycle %>
+      </div>
+    </div>
+  <% end %>
+<% end %>

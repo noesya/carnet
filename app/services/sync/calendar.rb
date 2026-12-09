@@ -1,7 +1,7 @@
 require 'google/apis/calendar_v3'
 
 class Sync::Calendar < Sync::Base
-  EVENT_FIELDS = 'items(id,summary,htmlLink,status,start,recurringEventId),nextPageToken'
+  EVENT_FIELDS = 'items(id,summary,htmlLink,status,start,end,recurringEventId),nextPageToken'
 
   def sync
     started_at = Time.current
@@ -29,18 +29,45 @@ class Sync::Calendar < Sync::Base
 
   protected
 
-  # Une action par événement, rattachée à l'utilisateur. source_id (id Google)
-  # rend le sync idempotent : relancer ne crée pas de doublon.
+  # Une action par événement, rattachée à l'utilisateur.
+  # source_id (id Google) rend le sync idempotent : relancer ne crée pas de doublon.
   def register_action(event, occurred_at)
-    user.actions.find_or_create_by(kind: :calendar_event, source_id: event.id) do |action|
+    action = user.actions.find_or_initialize_by(kind: :calendar_event, source_id: event.id)
+
+    if action.new_record?
       action.title = event.summary.presence || "Événement"
       action.occurred_at = occurred_at
       action.url = event.html_link
+      action.duration_in_hours = event_duration_in_hours(event)
     end
+
+    action.save!
   end
 
   def event_time(event)
     (event.start&.date_time || event.start&.date)&.to_time
+  end
+
+  def event_end_time(event)
+    (event.end&.date_time || event.end&.date)&.to_time
+  end
+
+  # Durée de l'événement en heures, arrondie au supérieur, avec un minimum
+  # d'une heure. Un événement sur la journée entière compte 8 h par jour.
+  def event_duration_in_hours(event)
+    starts_at = event_time(event)
+    ends_at = event_end_time(event)
+    return 1 if starts_at.nil? || ends_at.nil?
+
+    if all_day?(event)
+      [ (ends_at.to_date - starts_at.to_date).to_i * 8, 1 ].max
+    else
+      [ ((ends_at - starts_at) / 1.hour).ceil, 1 ].max
+    end
+  end
+
+  def all_day?(event)
+    event.start&.date_time.nil? && event.start&.date.present?
   end
 
   def events

@@ -4,7 +4,5 @@
 //= require activestorage
 //= require rails-ujs
 //= require simple_form_bs5_file_input
-//= require application/merge
 //= require application/notyf
-//= require application/person_form
-//= require application/search
+//= require application/note_entry

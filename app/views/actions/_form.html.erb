@@ -12,7 +12,7 @@
         <%= f.input :occurred_at, html5: true %>
       </div>
       <div class="col-4">
-        <%= f.input :duration_in_hours, collection: Action.duration_options, include_blank: false %>
+        <%= f.input :duration_in_hours, as: :integer, input_html: { min: 1, max: 8, step: 1 } %>
       </div>
     </div>
     <%= f.input :title %>

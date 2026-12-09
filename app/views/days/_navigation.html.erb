@@ -1,0 +1,29 @@
+<%
+previous_day = day.previous
+next_day = day.next_day
+%>
+<nav class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4" aria-label="Navigation par jour">
+  <%= link_to day_path_for(previous_day),
+              class: "btn btn-outline-secondary btn-sm",
+              rel: "prev",
+              aria: { label: "Jour précédent, #{previous_day}" } do %>
+    <span aria-hidden="true">←</span>
+    <span class="d-none d-sm-inline ms-1"><%= previous_day %></span>
+    <span class="d-sm-none ms-1">Précédent</span>
+  <% end %>
+
+  <% if day.today? %>
+    <span class="text-muted small">Aujourd'hui</span>
+  <% else %>
+    <%= link_to "Aujourd'hui", day_path_for(Day.today), class: "btn btn-link btn-sm" %>
+  <% end %>
+
+  <%= link_to day_path_for(next_day),
+              class: "btn btn-outline-secondary btn-sm",
+              rel: "next",
+              aria: { label: "Jour suivant, #{next_day}" } do %>
+    <span class="d-none d-sm-inline me-1"><%= next_day %></span>
+    <span class="d-sm-none me-1">Suivant</span>
+    <span aria-hidden="true">→</span>
+  <% end %>
+</nav>

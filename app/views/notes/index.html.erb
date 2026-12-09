@@ -1,13 +1,27 @@
 <% content_for :title, "Notes" %>
 
-<h1>Notes</h1>
-
-<div id="notes">
-  <% @notes.each do |note| %>
-    <p>
-      <%= link_to note, note %>
-    </p>
-  <% end %>
-</div>
-
-<%= link_to "Nouvelle note", new_note_path, class: "btn btn-primary" %>
+<% @notes.each do |note| %>
+  <div class="row mb-5">
+    <div class="col-lg-6">
+      <%= l note.created_at.to_date %><br>
+      <%= link_to note.user, note.user %>
+    </div>
+    <div class="col-lg-6">
+      <div class="text-break"><%= sanitize note.text_html %></div>
+      <%= link_to "Modifier", edit_action_note_path(note.action, note), class: "btn btn-light btn-sm" %>
+      <dl class="row mt-2">
+        <dt class="col-sm-3">Action</dt>
+        <dd class="col-sm-9">
+          <%= link_to note.action, note.action %>
+          <span class="text-muted small">(<%= l note.action.occurred_at.to_date %>)</span>
+        </dd>
+        <dt class="col-sm-3">Cycle</dt>
+        <dd class="col-sm-9">
+          <%= link_to note.cycle, note.cycle %>
+          <span class="badge rounded-pill text-bg-light border fw-normal"><%= note.cycle.identifier %></span>
+        </dd>
+      </dl>
+    </div>
+  </div>
+<% end %>
+<%= paginate @notes, theme: "bootstrap-5" %>

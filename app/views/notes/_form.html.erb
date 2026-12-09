@@ -1,15 +1,20 @@
 
-<%= simple_form_for(@note) do |f| %>
+<%= simple_form_for(note) do |f| %>
   <%= f.error_notification %>
   <%= f.error_notification message: f.object.errors[:base].to_sentence if f.object.errors[:base].present? %>
 
-  <div class="form-inputs">
-    <%= f.association :action %>
-    <%= f.association :cycle %>
-    <%= f.input :text %>
+  <div class="row">
+    <div class="col-lg-6">
+      <%= f.association :user, include_blank: false %>
+      <%= f.association :action, include_blank: false %>
+      <%= f.association :cycle, include_blank: false %>
+    </div>
+    <div class="col-lg-6">
+      <%= f.input :text %>
+    </div>
   </div>
 
-  <div class="form-actions">
+  <div class="form-actions mb-2">
     <%= f.button :submit %>
   </div>
 <% end %>

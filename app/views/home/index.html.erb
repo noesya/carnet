@@ -1,4 +1,9 @@
-<% content_for :title, "Bonjour #{current_user.first_name}" %>
+<% content_for :title, "Bonjour #{current_user}" %>
+<% content_for :action_bar do %>
+  <%= link_to "Afficher la journée", day_path_for(@day), class: "btn btn-light" %>
+  <%= link_to "Nouvelle action", new_action_path, class: "btn btn-primary" %>
+<% end %>
 
-<h1 class="mb-5"><%= content_for(:title) %></h1>
+<p>Mes dernières actions le <time datetime="<%= @day.iso8601 %>"><%= @day %></time></p>
 
+<%= render "days/actions", day: @day, actions: @actions, cycles: @cycles %>

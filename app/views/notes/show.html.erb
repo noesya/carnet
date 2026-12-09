@@ -1,7 +1,26 @@
-<h1><%= @note %></h1>
-<%= sanitize @note.text_html %>
-
-<div>
+<% content_for :title, @note %>
+<% content_for :action_bar do %>
   <%= link_to "Modifier", edit_note_path(@note), class: "btn btn-primary" %>
-  <%= link_to "Supprimer", @note, method: :delete, class: "btn btn-danger" %>
+  <%= link_to "Supprimer", @note, method: :delete, class: "btn btn-danger", data: { confirm: "Supprimer cette note ?" } %>
+<% end %>
+
+<div class="row">
+  <div class="col-lg-6">
+    <dl class="row">
+      <dt>Utilisateurice</dt>
+      <dd class="mb-4"><%= link_to @note.user, @note.user%></dd>
+
+      <dt>Action</dt>
+      <dd class="mb-4"><%= link_to @note.action, action_path(@note.action) %></dd>
+
+      <dt>Cycle</dt>
+      <dd>
+        <%= link_to @note.cycle, @note.cycle %>
+        <span class="badge rounded-pill text-bg-light border fw-normal"><%= @note.cycle.identifier %></span>
+      </dd class="mb-4">
+    </dl>
+  </div>
+  <div class="col-lg-6">
+    <%= sanitize @note.text_html %>
+  </div>
 </div>

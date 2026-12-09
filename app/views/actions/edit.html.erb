@@ -1,3 +1,8 @@
-<% content_for :title, "Editing action" %>
+<% content_for :title, @action %>
 
 <%= render "form", action: @action %>
+
+<%= link_to "Supprimer", @action,
+            method: :delete,
+            class: "btn btn-danger mt-2",
+            data: { confirm: "Supprimer cette action ?" } %>

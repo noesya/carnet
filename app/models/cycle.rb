@@ -16,8 +16,11 @@ class Cycle < ApplicationRecord
 
   has_many :notes, dependent: :destroy
 
+  scope :ordered, -> { order(:identifier) }
+  scope :active, -> { where(active: true) }
+
   def description_html
-    markdown.render description
+    markdown.render description.to_s
   end
 
   def to_s

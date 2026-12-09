@@ -1,60 +1,63 @@
 class NotesController < ApplicationController
-  before_action :set_note, only: %i[ show edit update destroy ]
+  before_action :set_note, only: %i[show edit update destroy]
 
-  # GET /notes
   def index
-    @notes = Note.all
+    @notes = Note.includes(:action, :cycle, :user).ordered.page(params[:page])
+    breadcrumb
   end
 
-  # GET /notes/1
   def show
+    breadcrumb
+    add_breadcrumb @note
   end
 
-  # GET /notes/new
   def new
     @note = Note.new
+    breadcrumb
+    add_breadcrumb "Nouvelle note"
   end
 
-  # GET /notes/1/edit
+
   def edit
+    breadcrumb
+    add_breadcrumb @note, @note
+    add_breadcrumb "Modifier"
   end
 
-  # POST /notes
   def create
     @note = Note.new(note_params)
-    @note.user = current_user
 
     if @note.save
       redirect_to @note, notice: "Note was successfully created."
     else
+      add_breadcrumb "Nouvelle note"
       render :new, status: :unprocessable_content
     end
   end
 
-  # PATCH/PUT /notes/1
   def update
-    @note.user = current_user
     if @note.update(note_params)
       redirect_to @note, notice: "Note was successfully updated.", status: :see_other
     else
+      add_breadcrumb @note, @note
+      add_breadcrumb "Modifier"
       render :edit, status: :unprocessable_content
     end
   end
 
-  # DELETE /notes/1
   def destroy
     @note.destroy!
-    redirect_to notes_path, notice: "Note was successfully destroyed.", status: :see_other
+    redirect_to notes_path, notice: "Note supprimée.", status: :see_other
   end
 
   private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_note
-      @note = Note.find(params.expect(:id))
-    end
 
-    # Only allow a list of trusted parameters through.
-    def note_params
-      params.expect(note: [ :user_id, :action_id, :cycle_id, :text ])
-    end
+  def set_note
+    @note = Note.find(params.expect(:id))
+  end
+
+  def breadcrumb
+    super
+    add_breadcrumb "Notes", notes_path
+  end
 end

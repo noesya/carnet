@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_08_123300) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_09_110000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -20,7 +20,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_123300) do
     t.text "description"
     t.string "url"
     t.datetime "occurred_at"
-    t.integer "duration_in_hours"
+    t.integer "duration_in_hours", default: 1, null: false
     t.integer "kind", default: 0
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -164,6 +164,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_123300) do
     t.text "text"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["action_id", "cycle_id"], name: "index_notes_on_action_id_and_cycle_id", unique: true
     t.index ["action_id"], name: "index_notes_on_action_id"
     t.index ["cycle_id"], name: "index_notes_on_cycle_id"
     t.index ["user_id"], name: "index_notes_on_user_id"

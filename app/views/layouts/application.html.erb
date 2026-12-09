@@ -12,6 +12,8 @@
   <body>
     <%= render 'header' %>
     <main class="container">
+      <%= render 'application/breadcrumbs' %>
+      <%= render 'application/action_bar' %>
       <%= yield %>
     </main>
     <%= render 'footer' %>

@@ -1,17 +1,19 @@
 <% content_for :title, 'Utilisateurices' %>
 
-<h1>Utilisateurices</h1>
-
 <table class="table">
   <thead>
     <tr>
-      <th>Utilisateurice</th>
+      <th>Email</th>
+      <th>Prénom</th>
+      <th>Nom</th>
     </tr>
   </thead>
   <tbody>
     <% @users.each do |user| %>
       <tr>
         <td><%= link_to user, user %></td>
+        <td><%= user.first_name %></td>
+        <td><%= user.last_name %></td>
       </tr>
     <% end %>
   </tbody>

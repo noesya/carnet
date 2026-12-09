@@ -17,11 +17,6 @@ fr:
         user: Utilisateurice
     values:
       action:
-        duration_in_hours: 
-          1: Une heure
-          2: Deux heures
-          4: Une demi-journée
-          8: Une journée
         kind:
           call: "Appel"
           calendar_event: "Rendez-vous"

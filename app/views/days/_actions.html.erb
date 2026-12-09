@@ -1,0 +1,52 @@
+<% if actions.any? %>
+  <% actions.each do |action| %>
+    <div class="row mb-5">
+      <div class="col-lg-6">
+        <h2 class="h5 mb-1">
+          <%= link_to action, action, class: "text-decoration-none" %>
+        </h2>
+        <%= action.kind_label %> à 
+        <%= l action.occurred_at, format: "%k:%M" %>
+      </div>
+      <div class="col-lg-6">
+        <% cycles.each do |cycle| %>
+          <% note = action.notes.where(cycle: cycle).first %>
+          <% if cycle.active || note.present? %>
+            <div class="mb-4">
+              <div class="d-flex justify-content-between mb-2">
+                <span class="fw-bold"><%= cycle.title %></span>
+                <span class="badge rounded-pill text-bg-light border fw-normal"><%= cycle.identifier %></span>
+              </div>
+              <%= render 'notes/edit_or_create', note: note, action: action, cycle: cycle %>
+            </div>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+
+<!--
+  <ul class="timeline">
+    <li class="timeline__item">
+      <div class="timeline__head d-flex justify-content-between align-items-center">
+        <span class="timeline__icon">
+          <a class="stretched-link" href="/interactions/98bc7905-2505-4759-a194-07f48e4bda79/edit">
+            <svg width="14" height="14" class="bi bi-envelope-fill" viewBox="0 0 16 16" fill="currentColor" version="1.1" aria-hidden="true"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"></path></svg></a>    </span>
+        <div class="timeline__title">
+          Re: HAL + Osuny
+        </div>
+      </div>
+
+      <div class="timeline__date">
+        28/08/2023
+          avec Arnaud Levy
+          <a target="_blank" href="https://mail.google.com/mail/u/0/#all/18a3c322c5043a85">
+            <svg width="12" height="12" class="bi bi-box-arrow-up-right" viewBox="0 0 16 16" fill="currentColor" version="1.1" aria-hidden="true"><path fill-rule="evenodd" d="M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5"></path>
+      <path fill-rule="evenodd" d="M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0z"></path></svg></a>
+      </div>
+    </li>
+  </ul>
+-->
+<% else %>
+  <p>Aucune action le <%= day %></p>
+<% end %>

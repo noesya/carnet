@@ -1,56 +1,29 @@
 <% content_for :title, "Actions" %>
-
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-  <div>
-    <h1 class="mb-1">Actions</h1>
-    <p class="text-muted mb-0"><%= pluralize(@actions.total_count, "action") %></p>
-  </div>
+<% content_for :action_bar do %>
   <%= link_to "Nouvelle action", new_action_path, class: "btn btn-primary" %>
-</div>
+<% end %>
+
+<p class="text-muted mb-0"><%= @actions.total_count %> actions</p>
 
 <div class="table-responsive">
-  <table class="table table-hover align-middle">
-    <caption class="visually-hidden">Liste des actions</caption>
-    <thead class="table-light">
+  <table class="table">
+    <thead>
       <tr>
-        <th scope="col" aria-sort="<%= aria_sort(:occurred_at) %>"><%= sort_link "Date", :occurred_at %></th>
-        <th scope="col" aria-sort="<%= aria_sort(:kind) %>"><%= sort_link "Type", :kind %></th>
-        <th scope="col" aria-sort="<%= aria_sort(:title) %>"><%= sort_link "Titre", :title %></th>
-        <th scope="col" aria-sort="<%= aria_sort(:duration_in_hours) %>"><%= sort_link "Durée", :duration_in_hours %></th>
-        <th scope="col">Utilisateurice</th>
-        <th scope="col">Lien</th>
+        <th>Titre</th>
+        <th>Date</th>
+        <th>Type</th>
+        <th>Durée</th>
+        <th>Utilisateurice</th>
       </tr>
     </thead>
     <tbody>
       <% @actions.each do |action| %>
         <tr>
-          <td class="text-nowrap">
-            <%= action.occurred_at ? l(action.occurred_at, format: :short) : "—" %>
-          </td>
-          <td>
-            <span class="badge rounded-pill text-bg-light border fw-normal"><%= action.kind_label %></span>
-          </td>
-          <td>
-            <%= link_to action.title.presence || "(sans titre)", action, class: "text-reset text-decoration-none fw-medium" %>
-          </td>
-          <td class="text-nowrap">
-            <%= action.duration_in_hours.present? ? "#{action.duration_in_hours} h" : "—" %>
-          </td>
-          <td>
-            <%= link_to action.user, action.user, class: "text-reset text-decoration-none" %>
-          </td>
-          <td>
-            <% if action.url.present? %>
-              <%= link_to "Ouvrir", action.url, target: "_blank", rel: "noopener noreferrer", class: "link-secondary" %>
-            <% else %>
-              —
-            <% end %>
-          </td>
-        </tr>
-      <% end %>
-      <% if @actions.empty? %>
-        <tr>
-          <td colspan="6" class="text-center text-muted py-4">Aucune action pour le moment.</td>
+          <td><%= link_to action, action %></td>
+          <td><%= l action.occurred_at.to_date %></td>
+          <td><%= action.kind_label %></td>
+          <td class="text-nowrap"><%= action.duration_label %></td>
+          <td><%= link_to action.user, action.user %></td>
         </tr>
       <% end %>
     </tbody>
