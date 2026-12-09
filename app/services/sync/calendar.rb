@@ -1,7 +1,7 @@
 require 'google/apis/calendar_v3'
 
 class Sync::Calendar < Sync::Base
-  EVENT_FIELDS = 'items(id,summary,htmlLink,status,start,end,recurringEventId),nextPageToken'
+  EVENT_FIELDS = 'items(id,summary,description,htmlLink,status,start,end,attendees,recurringEventId),nextPageToken'
 
   def sync
     started_at = Time.current
@@ -36,12 +36,36 @@ class Sync::Calendar < Sync::Base
 
     if action.new_record?
       action.title = event.summary.presence || "Événement"
+      action.description = event_description(event)
       action.occurred_at = occurred_at
       action.url = event.html_link
       action.duration_in_hours = event_duration_in_hours(event)
     end
 
     action.save!
+  end
+
+  # Liste des participants et participantes, puis la description saisie dans
+  # l'événement Google.
+  def event_description(event)
+    sections = []
+    names = attendee_names(event)
+
+    if names.any?
+      sections << [ "Participants et participantes :", *names.map { |name| "- #{name}" } ].join("\n")
+    end
+    sections << event.description.strip if event.description.present?
+
+    sections.join("\n\n").presence
+  end
+
+  # Les salles et le propriétaire du calendrier ne sont pas des participants.
+  def attendee_names(event)
+    (event.attendees || [])
+      .reject { |attendee| attendee.resource || attendee.email == user.email }
+      .map { |attendee| attendee.display_name.presence || attendee.email }
+      .compact
+      .uniq
   end
 
   def event_time(event)

@@ -4,6 +4,9 @@
   <%= link_to "Nouvelle action", new_action_path, class: "btn btn-primary" %>
 <% end %>
 
-<p>Mes dernières actions le <time datetime="<%= @day.iso8601 %>"><%= @day %></time></p>
+<p class="text-center">
+  Mes dernières actions le 
+  <time datetime="<%= @day.iso8601 %>"><%= @day %></time>
+</p>
 
 <%= render "days/actions", day: @day, actions: @actions, cycles: @cycles %>
