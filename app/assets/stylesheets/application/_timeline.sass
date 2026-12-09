@@ -1,55 +1,96 @@
 .timeline
     position: relative
     list-style: none
-    padding-left: 64px
-    transform: translateX(-30px)
     margin: 0
+    padding: 0
     &::before
         content: ""
         position: absolute
-        top: 4px
-        bottom: 4px
-        left: 31px
+        top: 0
+        bottom: 0
+        left: 50%
         width: 1px
         background: #999999
+        transform: translateX(-0.5px)
     &__item
-        padding-bottom: 32px
-        min-height: 60px
+        position: relative
+        display: grid
+        grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr)
+        grid-template-areas: "action marker notes"
+        column-gap: 24px
+        align-items: start
+        padding-bottom: 40px
         &:last-child
             padding-bottom: 0
-    &__head
-        position: relative
-    &__icon
-        position: absolute
-        left: -56px
-        top: 50%
-        transform: translateY(-50%)
-        padding: 16px
-        border-radius: 100px
-        background: #EEEEEE
-        background: white
-        border: 1px solid #999999
-        color: #333333
-        display: flex
-        align-items: center
-        justify-content: center
-        a
-            line-height: 0
-        svg
-            width: 14px
-            height: 14px
-        &--add
-            text-decoration: none
-            transition: background-color .15s
-            &:hover
-                background: #DDDDDD
-    &__date
-        font-size: 13px
-        color: #888888
+    &__action
+        grid-area: action
+        text-align: right
+        padding-top: 4px
     &__title
         font-family: $font-signifier
         font-size: 18px
+        line-height: 1.25
+        margin: 0 0 4px
+        a
+            color: inherit
+            text-decoration: none
+            &:hover,
+            &:focus-visible
+                text-decoration: underline
+    &__meta
+        color: #888888
+        font-size: 13px
+        margin: 0
     &__description
         color: #555555
         font-size: 14px
-        margin-top: 4px
+        margin-top: 6px
+        p:last-child
+            margin-bottom: 0
+    &__marker
+        grid-area: marker
+        align-self: start
+        justify-self: center
+        position: relative
+        z-index: 1
+        display: flex
+        align-items: center
+        justify-content: center
+        width: 32px
+        height: 32px
+        border-radius: 50%
+        border: 1px solid #999999
+        background: white
+        color: #333333
+        svg
+            width: 14px
+            height: 14px
+    &__notes
+        grid-area: notes
+        padding-top: 4px
+    &__cycle
+        margin-bottom: 24px
+        &:last-child
+            margin-bottom: 0
+    &__cycle-head
+        display: flex
+        justify-content: space-between
+        align-items: baseline
+        gap: 8px
+        margin-bottom: 8px
+    &__cycle-title
+        font-weight: bold
+
+    @media (max-width: 991.98px)
+        &::before
+            left: 16px
+        &__item
+            grid-template-columns: 32px minmax(0, 1fr)
+            grid-template-areas: "marker action" "marker notes"
+            column-gap: 16px
+            row-gap: 8px
+        &__action
+            text-align: left
+            padding-top: 0
+        &__notes
+            padding-top: 0

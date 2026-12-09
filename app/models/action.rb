@@ -36,6 +36,15 @@ class Action < ApplicationRecord
     git_commit: 5
   }
 
+  ICONS = {
+    call: 'telephone-fill',
+    calendar_event: 'calendar-event-fill',
+    email: 'envelope-fill',
+    linkedin: 'linkedin',
+    irl: 'people-fill',
+    git_commit: 'git'
+  }
+
   validates :kind, :title, presence: true
   validates :occurred_at, presence: true
   validates :duration_in_hours, numericality: { only_integer: true, greater_than_or_equal_to: 1 }
@@ -61,6 +70,10 @@ class Action < ApplicationRecord
   
   def day
     @day ||= Day.new(occurred_at.to_date)
+  end
+
+  def icon
+    @icon ||= ICONS.fetch(kind.to_sym)
   end
 
   def to_s
