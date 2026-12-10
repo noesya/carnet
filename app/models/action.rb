@@ -33,7 +33,9 @@ class Action < ApplicationRecord
     email: 2,
     linkedin: 3,
     irl: 4,
-    git_commit: 5
+    git_commit: 5,
+    github_issue: 6,
+    github_pull_request: 7
   }
 
   ICONS = {
@@ -42,7 +44,9 @@ class Action < ApplicationRecord
     email: 'envelope-fill',
     linkedin: 'linkedin',
     irl: 'people-fill',
-    git_commit: 'git'
+    git_commit: 'git',
+    github_issue: 'issue-opened',
+    github_pull_request: 'git-pull-request'
   }
 
   validates :kind, :title, presence: true

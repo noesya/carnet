@@ -31,6 +31,7 @@ gem "simple_form_bs5_file_input", "~> 0.3"
 gem "sprockets-rails", "~> 3.5"
 gem "terser", "~> 1.2"
 gem "tzinfo-data", platforms: %i[ windows jruby ]
+gem "octokit"
 
 group :development, :test do
   gem "annotaterb", "~> 4.25"

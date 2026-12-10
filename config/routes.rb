@@ -10,7 +10,11 @@ Rails.application.routes.draw do
   resources :actions do
     resources :notes, module: :actions
   end
-  resources :users
+  resources :users, except: [:new, :create] do
+    member do
+      post 'github_token'
+    end
+  end
   get ":year/:month/:day", 
       to: "days#show", 
       as: :day,

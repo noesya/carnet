@@ -24,6 +24,8 @@ fr:
           irl: "Rencontre IRL"
           linkedin: "LinkedIn"
           git_commit: "Commit Git"
+          github_issue: "Issue GitHub"
+          github_pull_request: "PR GitHub"
   helpers:
     submit:
       create: "Enregistrer"

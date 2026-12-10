@@ -1,23 +1,16 @@
-
 <%= simple_form_for(@cycle) do |f| %>
   <%= f.error_notification %>
   <%= f.error_notification message: f.object.errors[:base].to_sentence if f.object.errors[:base].present? %>
 
-  <div class="form-inputs">
-    <div class="row">
-      <div class="col-8">
-        <%= f.input :identifier %>
-      </div>
-      <div class="col-4">
-        <label class="form-label">&nbsp;</label>
-        <%= f.input :active %>
-      </div>
+  <div class="row">
+    <div class="col-6">
+      <%= f.input :identifier %>
+      <%= f.input :title %>
+      <%= f.input :active %>
+      <%= f.button :submit %>
     </div>
-    <%= f.input :title %>
-    <%= f.input :description %>
-  </div>
-
-  <div class="form-actions">
-    <%= f.button :submit %>
+    <div class="col-6">
+      <%= f.input :description, input_html: { rows: 30 } %>
+    </div>
   </div>
 <% end %>
