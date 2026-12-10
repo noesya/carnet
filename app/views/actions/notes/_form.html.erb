@@ -9,6 +9,18 @@ action = @note.action
     <div class="col-lg-6">
       <div class="mb-5">
         <p class="small text-muted mb-0">
+          Dans le cadre du cycle...
+        </p>
+        <p class="fw-bold">
+          <span class="badge rounded-pill text-bg-light border fw-normal"><%= @cycle.identifier %></span>
+          <span class="ms-1"><%= link_to @cycle, @cycle, class: "text-decoration-none" %></span>
+        </p>
+        <% if @cycle.description.present? %>
+          <div class="text-break bg-light rounded p-3"><%= sanitize @cycle.description_html %></div>
+        <% end %>
+      </div>
+      <div class="mb-5">
+        <p class="small text-muted mb-0">
           À propos de l'action...
         </p>
         <p class="fw-bold mb-0">
@@ -23,27 +35,8 @@ action = @note.action
           <div class="text-break"><%= simple_format action.description %></div>
         <% end %>
       </div>
-      <div class="mb-5">
-        <p class="small text-muted mb-0">
-          Dans le cadre du cycle...
-        </p>
-        <p class="fw-bold">
-          <span class="badge rounded-pill text-bg-light border fw-normal"><%= @cycle.identifier %></span>
-          <span class="ms-1"><%= link_to @cycle, @cycle, class: "text-decoration-none" %></span>
-        </p>
-        <% if @cycle.description.present? %>
-          <div class="text-break bg-light rounded p-3"><%= sanitize @cycle.description_html %></div>
-        <% end %>
-      </div>
     </div>
     <div class="col-lg-6">
-      <%= f.input :text, as: :text, label: false, input_html: {
-            rows: 10,
-            class: "note-entry__text",
-            placeholder: "Écrivez ou dictez votre note…",
-            "aria-labelledby": "note-heading"
-          } %>
-
       <div>
         <button type="button" class="btn btn-outline-secondary" data-dictate="#note_text" aria-pressed="false">
           <%= bootstrap_icon "mic", class: "me-1" %>
@@ -52,6 +45,14 @@ action = @note.action
         <%= f.button :submit %>
       </div>
       <p class="form-text mb-0 mt-2" data-dictate-status aria-live="polite">La dictée utilise le microphone de votre appareil.</p>
+
+      <%= f.input :text, as: :text, label: false, input_html: {
+            autofocus: true,
+            rows: 60,
+            class: "note-entry__text",
+            placeholder: "Écrivez ou dictez votre note…",
+            "aria-labelledby": "note-heading"
+          } %>
     </div>
   </div>
 
