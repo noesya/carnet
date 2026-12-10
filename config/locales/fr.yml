@@ -15,6 +15,11 @@ fr:
         cycle: Cycle
         text: Texte
         user: Utilisateurice
+      user:
+        first_name: "Prénom"
+        last_name: "Nom"
+        email: "Email"
+        github_token: "Token d'accès GitHub"
     values:
       action:
         kind:
@@ -31,6 +36,11 @@ fr:
       create: "Enregistrer"
       update: "Enregistrer"
       submit: "Enregistrer"
+  simple_form:
+    hints:
+      models:
+        user:
+          github_token: "Créez un token sur GitHub (Settings > Developer Settings > Personal access tokens) avec le scope 'repo'. Laissez vide pour supprimer."
   views:
     pagination:
       first: "Premier"
@@ -38,3 +48,8 @@ fr:
       next: "Suivant"
       previous: "Précédent"
       truncate: "&hellip;"
+    users:
+      show:
+        github_sync_active: "Synchronisation GitHub activée"
+        github_sync_last: "Dernière synchro :"
+        github_sync_inactive: "Configurez votre token dans l'onglet \"Modifier\"."
