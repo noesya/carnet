@@ -2,7 +2,7 @@ class CyclesController < ApplicationController
   before_action :set_cycle, only: %i[ show edit update destroy ]
 
   def index
-    @cycles = Cycle.all
+    @cycles = Cycle.ordered
     breadcrumb
   end
 

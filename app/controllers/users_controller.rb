@@ -11,10 +11,28 @@ class UsersController < ApplicationController
     add_breadcrumb @user
   end
 
+  def new
+    @user = User.new
+    breadcrumb
+    add_breadcrumb "Nouvel utilisateurice"
+  end
+
   def edit
     breadcrumb
     add_breadcrumb @user, @user
     add_breadcrumb "Modifier"
+  end
+
+  def create
+    @user = User.new(user_params)
+
+    if @user.save
+      redirect_to @user, notice: "Utilisateurice créé avec succès."
+    else
+      breadcrumb
+      add_breadcrumb "Nouvel utilisateurice"
+      render :new, status: :unprocessable_entity
+    end
   end
 
   def update
@@ -32,18 +50,9 @@ class UsersController < ApplicationController
     redirect_to users_url, notice: "Utilisateurice supprimé avec succès."
   end
 
-  def update_github_token
-    if current_user.update(user_params)
-      redirect_to current_user, notice: "Token GitHub enregistré. La synchronisation commencera bientôt."
-    else
-      redirect_to current_user, alert: "Impossible d'enregistrer le token GitHub."
-    end
-  end
-
   private
-    # Use callbacks to share common setup or constraints between actions.
     def set_user
-      @user = User.find(params[:id])
+      @user = User.find(params.expect(:id))
     end
 
     def breadcrumb
@@ -51,8 +60,7 @@ class UsersController < ApplicationController
       add_breadcrumb "Utilisateurs", users_path
     end
 
-    # Only allow a list of trusted parameters through.
     def user_params
-      params.require(:user).permit(:github_token)
+      params.require(:user).permit(:first_name, :last_name, :github_token)
     end
 end

@@ -7,13 +7,9 @@ Rails.application.routes.draw do
   end
   resources :notes
   resources :cycles
+  resources :users
   resources :actions do
     resources :notes, module: :actions
-  end
-  resources :users, except: [:new, :create] do
-    member do
-      post 'github_token'
-    end
   end
   get ":year/:month/:day", 
       to: "days#show", 

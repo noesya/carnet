@@ -1,3 +1,39 @@
-<% content_for :title, @user %>
+<% content_for :title, @user.to_s %>
+<% content_for :action_bar do %>
+  <%= link_to "Modifier", edit_user_path(@user), class: "btn btn-light" %>
+<% end %>
 
-<p><%= @user.notes.count %> notes</p>
+<div class="row">
+  <div class="col-md-8">
+    <section class="mb-4">
+      <dl class="row">
+        <dt class="col-sm-4"><%= User.human_attribute_name(:first_name) %></dt>
+        <dd class="col-sm-8"><%= @user.first_name %></dd>
+
+        <dt class="col-sm-4"><%= User.human_attribute_name(:last_name)  %></dt>
+        <dd class="col-sm-8"><%= @user.last_name %></dd>
+
+        <dt class="col-sm-4"><%= User.human_attribute_name(:email) %></dt>
+        <dd class="col-sm-8"><%= @user.email %></dd>
+      </dl>
+    </section>
+  </div>
+
+  <div class="col-md-4">
+    <% if @user.github_token.present? %>
+      <div class="alert alert-success">
+        <h2 class="h6"><%= t('views.users.show.github_sync') %></h2>
+        <p class="small mb-0">
+          <% if @user.github_synced_at %>
+            <%= t('views.users.show.github_sync_last') %> <%= l @user.github_synced_at, format: :short %>
+          <% end %>
+        </p>
+      </div>
+    <% else %>
+      <div class="alert alert-info">
+        <h2 class="h6"><%= t('views.users.show.github_sync') %></h2>
+        <p class="small mb-0"><%= t('views.users.show.github_sync_inactive') %></p>
+      </div>
+    <% end %>
+  </div>
+</div>
