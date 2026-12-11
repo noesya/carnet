@@ -52,7 +52,7 @@ class Sync::Calendar < Sync::Base
     names = attendee_names(event)
 
     if names.any?
-      sections << "Participantes et participants :\n", *names.map { |name| name } ].join("\n")
+      sections << "Participantes et participants :\n"
       sections << names.join("\n")
     end
     sections << event.description.strip if event.description.present?
