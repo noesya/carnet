@@ -27,7 +27,7 @@ class Sync::Github::Commit
   end
 
   def title
-    message.lines.first.to_s.strip
+    data.message.lines.first.to_s.strip
   end
 
   def occurred_at
