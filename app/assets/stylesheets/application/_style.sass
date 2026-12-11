@@ -44,3 +44,21 @@ header
             height: 100%
             background: #CCCCCC
             display: block
+.autosave-indicator
+    display: inline-block
+    width: 1.5rem
+    vertical-align: middle
+    text-align: center
+    &--ok
+        color: $green
+        animation: autosave-indicator-in 0.3s ease
+    &--error
+        color: $danger
+        animation: autosave-indicator-in 0.3s ease
+@keyframes autosave-indicator-in
+    from
+        opacity: 0
+        transform: translateY(3px)
+    to
+        opacity: 1
+        transform: none

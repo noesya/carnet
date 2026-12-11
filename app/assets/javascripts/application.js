@@ -6,3 +6,4 @@
 //= require simple_form_bs5_file_input
 //= require application/notyf
 //= require application/note_entry
+//= require application/note_autosave

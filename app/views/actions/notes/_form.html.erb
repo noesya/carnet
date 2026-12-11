@@ -1,14 +1,16 @@
 <%
 form_url = @note.persisted? ? action_note_path(@action, @note) : action_notes_path(@action, cycle_id: @cycle.id)
 action = @note.action
+form_options = { url: form_url }
+form_options[:data] = { autosave: "#note_text" } if @note.persisted?
 %>
-<%= simple_form_for @note, url: form_url do |f| %>
+<%= simple_form_for @note, form_options do |f| %>
   <%= f.error_notification %>
 
   <div class="row">
     <div class="col-lg-6">
       <div class="mb-5">
-        <p class="small text-muted mb-0">
+        <p class="small text-muted mb-1">
           Dans le cadre du cycle...
         </p>
         <p class="fw-bold">
@@ -20,7 +22,7 @@ action = @note.action
         <% end %>
       </div>
       <div class="mb-5">
-        <p class="small text-muted mb-0">
+        <p class="small text-muted mb-1">
           À propos de l'action...
         </p>
         <p class="fw-bold mb-0">
@@ -42,9 +44,12 @@ action = @note.action
           <%= bootstrap_icon "mic", class: "me-1" %>
           <span data-dictate-label>Dicter</span>
         </button>
-        <%= f.button :submit %>
+        <%= f.button :submit, "Terminer" %>
+        <% if @note.persisted? %>
+          <span class="autosave-indicator" data-autosave-indicator aria-live="polite"></span>
+        <% end %>
       </div>
-      <p class="form-text mb-0 mt-2" data-dictate-status aria-live="polite">La dictée utilise le microphone de votre appareil.</p>
+      <p class="form-text mt-2" data-dictate-status aria-live="polite">La dictée utilise le microphone de votre appareil.</p>
 
       <%= f.input :text, as: :text, label: false, input_html: {
             autofocus: true,
