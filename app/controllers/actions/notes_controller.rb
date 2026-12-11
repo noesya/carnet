@@ -1,6 +1,6 @@
 class Actions::NotesController < ApplicationController
   before_action :set_action
-  before_action :set_note, only: %i[edit update]
+  before_action :set_note, only: %i[edit update destroy]
   before_action :set_cycle, only: %i[new create]
 
   def new

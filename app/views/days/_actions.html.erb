@@ -28,8 +28,8 @@
                 <div class="timeline__cycle-head">
                   <span class="timeline__cycle-title"><%= cycle.title %></span>
                   <span class="badge rounded-pill text-bg-light border fw-normal"><%= cycle.identifier %></span>
+                  <%= render "notes/edit_or_create", note: note, action: action, cycle: cycle %>
                 </div>
-                <%= render "notes/edit_or_create", note: note, action: action, cycle: cycle %>
               </div>
             <% end %>
           <% end %>

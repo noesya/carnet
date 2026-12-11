@@ -8,7 +8,17 @@
   <dd class="col-sm-9"><%= @action.kind_label %></dd>
 
   <dt class="col-sm-3">Date</dt>
-  <dd class="col-sm-9"><%= l @action.occurred_at, format: :long %></dd>
+  <dd class="col-sm-9">
+    <%
+    path = day_path(
+      year: @action.occurred_at.year,
+      month: @action.occurred_at.month,
+      day: @action.occurred_at.day
+    )
+    %>
+    <%= link_to l(@action.occurred_at.to_date, format: :long), path %>
+    <%= l @action.occurred_at, format: "%Hh%m" %>
+  </dd>
 
   <dt class="col-sm-3">Durée</dt>
   <dd class="col-sm-9"><%= @action.duration_label %></dd>

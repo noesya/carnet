@@ -20,8 +20,11 @@
   <div class="col-md-4">
     <% if @user.github_token.present? %>
       <div class="alert alert-success"><%= t('views.users.show.github_sync_active') %>
-        <% if @user.github_synced_at %>
-          <br><%= t('views.users.show.github_sync_last') %> <%= l @user.github_synced_at, format: :short %>
+        <% if @user.github_commit_synced_at %>
+          <p>Synchro commits : <%= l @user.github_commit_synced_at %></p>
+        <% end %>
+        <% if @user.github_pull_request_synced_at %>
+          <p>Synchro PR : <%= l @user.github_pull_request_synced_at %></p>
         <% end %>
       </div>
     <% else %>

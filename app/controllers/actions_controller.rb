@@ -2,9 +2,10 @@ class ActionsController < ApplicationController
   before_action :set_action, only: %i[ show edit update destroy ]
 
   def index
-    @actions = Action.ordered
-                     .includes(:user)
-                     .page(params[:page])
+    @actions = current_user.actions
+                           .ordered
+                           .includes(:user)
+                           .page(params[:page])
     breadcrumb
   end
 
@@ -40,7 +41,6 @@ class ActionsController < ApplicationController
   end
 
   def update
-    @action.user = current_user
     if @action.update(action_params)
       redirect_to @action, notice: "Action was successfully updated.", status: :see_other
     else

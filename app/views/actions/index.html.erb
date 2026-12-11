@@ -13,7 +13,6 @@
         <th>Date</th>
         <th>Type</th>
         <th>Durée</th>
-        <th>Utilisateurice</th>
       </tr>
     </thead>
     <tbody>
@@ -23,7 +22,6 @@
           <td><%= l action.occurred_at.to_date %></td>
           <td><%= action.kind_label %></td>
           <td class="text-nowrap"><%= action.duration_label %></td>
-          <td><%= link_to action.user, action.user %></td>
         </tr>
       <% end %>
     </tbody>

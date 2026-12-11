@@ -60,4 +60,8 @@ class NotesController < ApplicationController
     super
     add_breadcrumb "Notes", notes_path
   end
+
+  def note_params
+    params.require(:note).permit(:user_id, :action_id, :cycle_id, :text)
+  end
 end

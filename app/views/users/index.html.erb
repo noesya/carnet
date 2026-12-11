@@ -6,6 +6,8 @@
       <th>Email</th>
       <th>Prénom</th>
       <th>Nom</th>
+      <th>Actions</th>
+      <th>Notes</th>
     </tr>
   </thead>
   <tbody>
@@ -14,6 +16,8 @@
         <td><%= link_to user, user %></td>
         <td><%= user.first_name %></td>
         <td><%= user.last_name %></td>
+        <td><%= user.actions.count %></td>
+        <td><%= user.notes.count %></td>
       </tr>
     <% end %>
   </tbody>

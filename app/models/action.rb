@@ -44,9 +44,9 @@ class Action < ApplicationRecord
     email: 'envelope-fill',
     linkedin: 'linkedin',
     irl: 'people-fill',
-    git_commit: 'git',
-    github_issue: 'issue-opened',
-    github_pull_request: 'git-pull-request'
+    git_commit: 'github',
+    github_issue: 'github',
+    github_pull_request: 'github'
   }
 
   validates :kind, :title, presence: true

@@ -11,28 +11,10 @@ class UsersController < ApplicationController
     add_breadcrumb @user
   end
 
-  def new
-    @user = User.new
-    breadcrumb
-    add_breadcrumb "Nouvel utilisateurice"
-  end
-
   def edit
     breadcrumb
     add_breadcrumb @user, @user
     add_breadcrumb "Modifier"
-  end
-
-  def create
-    @user = User.new(user_params)
-
-    if @user.save
-      redirect_to @user, notice: "Utilisateurice créé avec succès."
-    else
-      breadcrumb
-      add_breadcrumb "Nouvel utilisateurice"
-      render :new, status: :unprocessable_entity
-    end
   end
 
   def update

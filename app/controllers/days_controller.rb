@@ -1,6 +1,10 @@
 class DaysController < ApplicationController
   def show
-    @day = Day.from_params(year: params[:year], month: params[:month], day: params[:day])
+    @day = Day.from_params(
+      year: params[:year],
+      month: params[:month],
+      day: params[:day]
+    )
     @actions = current_user.actions
                            .on_day(@day)
                            .includes(notes: :cycle)

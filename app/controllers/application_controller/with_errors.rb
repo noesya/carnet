@@ -23,7 +23,7 @@ module ApplicationController::WithErrors
     end
 
     def handle_unverified_request
-      redirect_back(fallback_location: root_path, alert: t('inactivity_alert'))
+      redirect_back(fallback_location: root_path, alert: 'Inactivity alert')
     end
 
     def render_not_found

@@ -14,10 +14,10 @@
       <dd class="mb-4"><%= link_to @note.action, action_path(@note.action) %></dd>
 
       <dt>Cycle</dt>
-      <dd>
+      <dd class="mb-4">
         <%= link_to @note.cycle, @note.cycle %>
         <span class="badge rounded-pill text-bg-light border fw-normal"><%= @note.cycle.identifier %></span>
-      </dd class="mb-4">
+      </dd>
     </dl>
   </div>
   <div class="col-lg-6">

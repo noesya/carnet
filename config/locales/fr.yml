@@ -38,9 +38,8 @@ fr:
       submit: "Enregistrer"
   simple_form:
     hints:
-      models:
-        user:
-          github_token: "Créez un token sur GitHub (Settings > Developer Settings > Personal access tokens) avec le scope 'repo'. Laissez vide pour supprimer."
+      user:
+        github_token: "Pour créer un token : <a href=\"https://github.com/settings/tokens\" target=\"_blank\" rel=\"noopener\">GitHub Settings</a> → Developer settings → Personal access tokens → scope <em>repo</em>. Laissez vide pour supprimer."
   views:
     pagination:
       first: "Premier"
@@ -51,5 +50,4 @@ fr:
     users:
       show:
         github_sync_active: "Synchronisation GitHub activée"
-        github_sync_last: "Dernière synchro :"
         github_sync_inactive: "Configurez votre token dans l'onglet \"Modifier\"."
