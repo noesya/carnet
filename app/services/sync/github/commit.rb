@@ -27,7 +27,7 @@ class Sync::Github::Commit
   end
 
   def title
-    data.message.lines.first.to_s.strip
+    message.lines.first.to_s.strip
   end
 
   def occurred_at
@@ -43,8 +43,14 @@ class Sync::Github::Commit
   end
 
   def description
-    body = data.commit.message.lines[1..].join.strip
+    body = message.lines[1..].join.strip
     "(dans #{repo.full_name})\n\n#{body}"
+  end
+
+  # Le champ message de haut niveau peut être absent (merge commits, etc.) ;
+  # l'objet imbriqué commit.message fait alors référence.
+  def message
+    @message ||= data.message.presence || data.commit&.message.to_s
   end
 
   def sha

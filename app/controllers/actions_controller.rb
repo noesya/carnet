@@ -2,10 +2,9 @@ class ActionsController < ApplicationController
   before_action :set_action, only: %i[ show edit update destroy ]
 
   def index
-    @actions = current_user.actions
-                           .ordered
-                           .includes(:user)
-                           .page(params[:page])
+    @actions = Action.ordered
+                     .includes(:user)
+                     .page(params[:page])
     breadcrumb
   end
 
