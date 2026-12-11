@@ -1,10 +1,10 @@
-<% if note.present? %>
-  <div class="bg-light rounded my-2 p-3"><%= sanitize note.text_html %></div>
-<% end %>
-<div class="text-end">
+<span class="float-end">
   <% if note.present? %>
     <%= link_to "Modifier", edit_action_note_path(action, note), class: "btn btn-primary btn-sm" %>
   <% else %>
-    <%= link_to "Écrire une note", new_action_note_path(action, cycle_id: cycle.id), class: "btn btn-primary btn-sm" %>
+    <%= link_to "Ajouter une note", new_action_note_path(action, cycle_id: cycle.id), class: "btn btn-primary btn-sm" %>
   <% end %>
-</div>
+</span>
+<% if note.present? %>
+  <div class="bg-light rounded my-2 p-3"><%= sanitize note.text_html %></div>
+<% end %>

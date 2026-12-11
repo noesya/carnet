@@ -26,12 +26,8 @@ class Sync::Github::Commit
     )
   end
 
-  def source_id
-    "github::commit:#{sha}"
-  end
-
   def title
-    data.commit.message
+    message.lines.first.to_s.strip
   end
 
   def occurred_at
@@ -42,12 +38,12 @@ class Sync::Github::Commit
     data.html_url
   end
 
-  def body
-    data.commit.body
+  def source_id
+    "github::commit:#{sha}"
   end
 
   def description
-    return if body.blank?
+    body = data.commit.message.lines[1..].join.strip
     "(dans #{repo.full_name})\n\n#{body}"
   end
 

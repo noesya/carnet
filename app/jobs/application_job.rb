@@ -1,7 +1,10 @@
 class ApplicationJob < ActiveJob::Base
-  # Automatically retry jobs that encountered a deadlock
-  # retry_on ActiveRecord::Deadlocked
-
-  # Most jobs are safe to ignore if the underlying records are no longer available
-  # discard_on ActiveJob::DeserializationError
+  # Erreurs transitoires (réseau, instabilité de GitHub) : on retente en
+  # espaçant de plus en plus. Les erreurs durables (401, 404, ...) crashent.
+  retry_on  Faraday::ConnectionFailed,
+            Octokit::BadGateway,
+            Octokit::InternalServerError,
+            Octokit::ServiceUnavailable,
+            wait: :exponentially_longer,
+            attempts: 3
 end

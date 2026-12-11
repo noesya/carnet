@@ -12,7 +12,9 @@ class Sync::Calendar < Sync::Base
 
     events.each_with_index do |event, index|
       next if event.status == "cancelled"
-      next if event.recurring_event_id.present?
+      # La série récurrente elle-même n'est pas une occurrence ; ses
+      # occurrences passées, qui ont un id unique, sont importées.
+      next if event.recurring_event_id == event.id
       next if event.id.blank?
 
       occurred_at = event_time(event)
@@ -23,7 +25,7 @@ class Sync::Calendar < Sync::Base
       log("#{index + 1}/#{total} processed") if (index + 1) % 100 == 0
     end
 
-    user.update(calendar_synced_at: started_at)
+    user.update_columns(calendar_synced_at: started_at)
     log("done, #{total} events processed")
   end
 
@@ -106,6 +108,7 @@ class Sync::Calendar < Sync::Base
           max_results: 250,
           fields: EVENT_FIELDS,
           time_min: user.calendar_synced_at&.iso8601,
+          time_max: Time.current.utc.iso8601,
           page_token: page_token
         )
         @events.concat(response.items || [])
