@@ -1,0 +1,10 @@
+<ul class="list-unstyled list-inline d-print-none mt-5">
+  <%
+  (1..12).each do |month_index|
+    month = Date.new(year, month_index)
+    %>
+    <li class="list-inline-item">
+      <%= link_to l(month, format: "%B").titleize, month_path(year, month.month), class: 'btn btn-primary' %>
+    </li>
+  <% end %>
+</ul>

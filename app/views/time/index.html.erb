@@ -1,0 +1,6 @@
+<% content_for :title, "Feuilles de temps" %>
+
+<% @years.each do |year| %>
+  <h2><%= link_to year, year_path(year), class: 'text-decoration-none' %></h2>
+  <%= render 'time/months', year: year %>
+<% end %>

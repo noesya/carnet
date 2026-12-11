@@ -1,6 +1,0 @@
-<% content_for :title, "Mes actions du #{@day}" %>
-
-<%= render "days/navigation", day: @day %>
-<%= render "days/actions", day: @day, actions: @actions, cycles: @cycles %>
-
-<%= paginate @actions, theme: "bootstrap-5" %>

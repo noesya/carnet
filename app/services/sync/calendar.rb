@@ -47,14 +47,13 @@ class Sync::Calendar < Sync::Base
     action.save!
   end
 
-  # Liste des participants et participantes, puis la description saisie dans
-  # l'événement Google.
   def event_description(event)
     sections = []
     names = attendee_names(event)
 
     if names.any?
-      sections << [ "Participants et participantes :", *names.map { |name| "- #{name}" } ].join("\n")
+      sections << "Participantes et participants :\n", *names.map { |name| name } ].join("\n")
+      sections << names.join("\n")
     end
     sections << event.description.strip if event.description.present?
 

@@ -64,6 +64,10 @@ class Action < ApplicationRecord
     end
   end
 
+  def self.years
+    [2026]
+  end
+
   def kind_label
     I18n.t(kind, scope: "activerecord.values.action.kind", default: kind.humanize)
   end

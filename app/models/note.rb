@@ -34,13 +34,37 @@ class Note < ApplicationRecord
   validate :cycle_must_be_unique, on: :create
 
   scope :ordered, -> { order(created_at: :desc) }
+  scope :during_year, -> (year) { 
+    joins(:action).
+    where(
+      'actions.occurred_at >= ? AND actions.occurred_at <= ?',
+      year.beginning_of_year,
+      year.end_of_year
+    )
+  }
+  scope :during_month, -> (month) {
+    joins(:action).
+    where(
+      'actions.occurred_at >= ? AND actions.occurred_at <= ?',
+      month.beginning_of_month,
+      month.end_of_month
+    )
+  }
 
   def text_html
     markdown.render text
   end
 
+  def duration_in_hours
+    action.duration_in_hours
+  end
+
+  def short_id
+    id.split('-').first
+  end
+
   def to_s
-    "Note du #{created_at.strftime '%d/%m/%Y'}"
+    "Note #{short_id}"
   end
 
   protected

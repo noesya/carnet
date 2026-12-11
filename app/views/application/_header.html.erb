@@ -8,6 +8,9 @@
       <% if current_user %>
         <ul class="navbar-nav ms-auto">
           <li class="nav-item">
+            <%= link_to 'Feuilles de temps', time_path, class: 'nav-link' %>
+          </li>
+          <li class="nav-item">
             <%= link_to 'Actions', actions_path, class: 'nav-link' %>
           </li>
           <li class="nav-item">
