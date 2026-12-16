@@ -3,7 +3,7 @@
     <% actions.each do |action| %>
       <li class="timeline__item">
         <div class="timeline__action">
-          <h2 class="timeline__title">
+          <h2 class="timeline__title" id="action-<%= action.id %>">
             <%= link_to action, action, class: "text-decoration-none" %>
           </h2>
           <p class="timeline__meta">

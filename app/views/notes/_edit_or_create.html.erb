@@ -2,7 +2,9 @@
   <% if note.present? %>
     <%= link_to "Modifier", edit_action_note_path(action, note), class: "btn btn-primary btn-sm" %>
   <% else %>
-    <%= link_to "Ajouter une note", new_action_note_path(action, cycle_id: cycle.id), class: "btn btn-primary btn-sm" %>
+    <%= form_with url: action_notes_path(action, cycle_id: cycle.id), method: :post, class: "d-inline" do %>
+      <button type="submit" class="btn btn-primary btn-sm">Ajouter une note</button>
+    <% end %>
   <% end %>
 </span>
 <% if note.present? %>

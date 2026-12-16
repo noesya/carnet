@@ -29,7 +29,6 @@ class Note < ApplicationRecord
   belongs_to :cycle
 
   validates :user, :action, :cycle, presence: true
-  validates :text, presence: true
   validate :cycle_must_be_active, on: :create
   validate :cycle_must_be_unique, on: :create
 
@@ -52,7 +51,7 @@ class Note < ApplicationRecord
   }
 
   def text_html
-    markdown.render text
+    markdown.render text.to_s
   end
 
   def duration_in_hours

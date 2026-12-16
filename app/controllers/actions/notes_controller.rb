@@ -10,10 +10,10 @@ class Actions::NotesController < ApplicationController
   end
 
   def create
-    @note = @action.notes.new(note_params.merge(cycle: @cycle, user: current_user))
-
+    params = note_params.merge(cycle: @cycle, user: current_user)
+    @note = @action.notes.new(params)
     if @note.save
-      redirect_to @action_day_path, notice: "Note enregistrée."
+      redirect_to edit_action_note_path(@action, @note)
     else
       breadcrumb
       add_breadcrumb "Nouvelle note"
@@ -29,7 +29,8 @@ class Actions::NotesController < ApplicationController
 
   def update
     if @note.update(note_params)
-      redirect_to @action_day_path, notice: "Note mise à jour.", status: :see_other
+      id = "#action-#{@note.action.id}"
+      redirect_to @action_day_path + id, notice: "Note mise à jour.", status: :see_other
     else
       @cycle = @note.cycle
       breadcrumb
