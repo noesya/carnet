@@ -55,7 +55,7 @@ User.ordered.each do |user|
             <ul class="list-unstyled">
             <% action.notes.each do |note| %>
               <li>
-                <%= link_to action_notes_path(note.action, cycle_id: note.cycle_id) do %>
+                <%= link_to edit_action_note_path(action_id: action, id: note) do %>
                   Note <%= note.short_id %>
                 <% end %>
                 <%= link_to cycle_path(note.cycle) do %>
@@ -72,8 +72,8 @@ User.ordered.each do |user|
     </tbody>
     <tfoot>
       <tr>
-        <th colspan="3">Total</th>
-        <td><%= total_hours %>h</td>
+        <th colspan="2">Total</th>
+        <td colspan="2"><%= total_hours %>h</td>
       </tr>
     </tfoot>
   </table>
