@@ -1,23 +1,14 @@
 class Actions::NotesController < ApplicationController
   before_action :set_action
   before_action :set_note, only: %i[edit update destroy]
-  before_action :set_cycle, only: %i[new create]
-
-  def new
-    @note = @action.notes.new(cycle: @cycle, user: current_user)
-    breadcrumb
-    add_breadcrumb "Nouvelle note"
-  end
+  before_action :set_cycle, only: :create
 
   def create
-    params = note_params.merge(cycle: @cycle, user: current_user)
-    @note = @action.notes.new(params)
+    @note = @action.notes.new(note_params.merge(cycle: @cycle, user: current_user))
     if @note.save
       redirect_to edit_action_note_path(@action, @note)
     else
-      breadcrumb
-      add_breadcrumb "Nouvelle note"
-      render :new, status: :unprocessable_content
+      redirect_to @action_day_path, alert: @note.errors.full_messages.to_sentence
     end
   end
 
@@ -57,7 +48,7 @@ class Actions::NotesController < ApplicationController
   end
 
   def set_cycle
-    @cycle = Cycle.where(active: true).find_by(id: params[:cycle_id])
+    @cycle = Cycle.find_by(id: params[:cycle_id])
     redirect_to action_path(@action), alert: "Choisissez un cycle actif." if @cycle.nil?
   end
 

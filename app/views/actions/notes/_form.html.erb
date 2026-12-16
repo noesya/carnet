@@ -1,28 +1,25 @@
-<%
-form_url = @note.persisted? ? action_note_path(@action, @note) : action_notes_path(@action, cycle_id: @cycle.id)
-action = @note.action
-form_options = { url: form_url }
-form_options[:data] = { autosave: "#note_text" } if @note.persisted?
-%>
-<%= simple_form_for @note, form_options do |f| %>
+<% action = @note.action %>
+<%= simple_form_for @note, url: action_note_path(@action, @note), data: { autosave: "#note_text" } do |f| %>
   <%= f.error_notification %>
 
   <div class="row">
-    <div class="col-lg-6">
-      <div class="mb-5">
-        <p class="small text-muted mb-1">
-          Dans le cadre du cycle...
-        </p>
+    <div class="col-lg-4">
+      <p class="small text-muted mb-2">
+        Dans le cadre du cycle...
+      </p>
+      <div class="text-break bg-dark text-light rounded p-4 mb-5">
         <p class="fw-bold">
-          <span class="badge rounded-pill text-bg-light border fw-normal"><%= @cycle.identifier %></span>
-          <span class="ms-1"><%= link_to @cycle, @cycle, class: "text-decoration-none" %></span>
+          <span class="badge rounded-pill text-bg-light fw-normal float-end"><%= @cycle.identifier %></span>
+          <span><%= link_to @cycle, @cycle, class: "text-decoration-none text-light" %></span>
         </p>
         <% if @cycle.description.present? %>
-          <div class="text-break bg-light rounded p-3"><%= sanitize @cycle.description_html %></div>
+          <div class="markdown">
+            <%= sanitize @cycle.description_html %>
+          </div>
         <% end %>
       </div>
       <div class="mb-5">
-        <p class="small text-muted mb-1">
+        <p class="small text-muted mb-2">
           À propos de l'action...
         </p>
         <p class="fw-bold mb-0">
@@ -38,19 +35,16 @@ form_options[:data] = { autosave: "#note_text" } if @note.persisted?
         <% end %>
       </div>
     </div>
-    <div class="col-lg-6">
-      <div>
+    <div class="col-lg-5">
+      <div class="mb-2">
+        <p class="small text-muted mb-2" data-dictate-status aria-live="polite">La dictée utilise le microphone de votre appareil.</p>
         <button type="button" class="btn btn-outline-secondary" data-dictate="#note_text" aria-pressed="false">
           <%= bootstrap_icon "mic", class: "me-1" %>
           <span data-dictate-label>Dicter</span>
         </button>
         <%= f.button :submit, "Terminer" %>
-        <% if @note.persisted? %>
-          <span class="autosave-indicator" data-autosave-indicator aria-live="polite"></span>
-        <% end %>
+        <span class="autosave-indicator" data-autosave-indicator aria-live="polite"></span>
       </div>
-      <p class="form-text mt-2" data-dictate-status aria-live="polite">La dictée utilise le microphone de votre appareil.</p>
-
       <%= f.input :text, as: :text, label: false, input_html: {
             autofocus: true,
             rows: 60,
@@ -58,6 +52,29 @@ form_options[:data] = { autosave: "#note_text" } if @note.persisted?
             placeholder: "Écrivez ou dictez votre note…",
             "aria-labelledby": "note-heading"
           } %>
+    </div>
+    <div class="col-lg-3">
+      <p class="small text-muted mb-2">
+        Comment prendre de bonnes notes de recherche ?
+      </p>
+      <p>Les notes doivent être très simples, ça n'est pas supposé être brillant, juste clair.</p>
+      <p>
+        D'abord, tout simplement, donner une bonne description. 
+        Indiquer le plus simplement possible les infos sur l'action qui ne sont pas déjà présentes : 
+        qui sont les personnes ? 
+        Quels liens nous lient ? 
+        Quel historique a mené à cette action ? 
+        Quels sont leurs positionnements ?
+        Qu'avons nous dit ou fait, en bref ?
+        Quelles conclusions ?
+      </p>
+      <p>
+        Ensuite, des éléments d'analyse : 
+        qu'avons-nous compris ? 
+        Quels sont les points qui posent problème ?
+        Comment expliquons-nous ce qui se passe ?
+        Ce ne sont pas des conclusions définitives ou absolues, juste ce qu'on en pense, très simplement.
+      <p>
     </div>
   </div>
 
