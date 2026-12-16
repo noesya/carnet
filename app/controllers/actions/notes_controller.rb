@@ -38,7 +38,7 @@ class Actions::NotesController < ApplicationController
   private
 
   def set_action
-    @action = current_user.actions.find(params.expect(:action_id))
+    @action = Action.find(params.expect(:action_id))
     @day = @action.day
     @action_day_path = day_path(*@day.to_params)
   end
@@ -48,7 +48,7 @@ class Actions::NotesController < ApplicationController
   end
 
   def set_cycle
-    @cycle = Cycle.find_by(id: params[:cycle_id])
+    @cycle = Cycle.find(params.expect(:cycle_id))
     redirect_to action_path(@action), alert: "Choisissez un cycle actif." if @cycle.nil?
   end
 
