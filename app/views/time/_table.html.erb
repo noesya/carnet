@@ -35,7 +35,7 @@ User.ordered.each do |user|
   total_hours = actions.sum(&:duration_in_hours)
   next if total_hours.zero?
   %>
-  <h3 class="h5"><%= user %></h3>
+  <h3 class="h5 text-center"><%= user %></h3>
   <table class="table">
     <thead>
       <tr>
