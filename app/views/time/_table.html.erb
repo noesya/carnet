@@ -2,7 +2,7 @@
 year ||= nil
 month ||= nil
 %>
-<h2 class="mt-5">Synthèse</h2>
+<h2 class="mt-5 text-center">Synthèse</h2>
 <table class="table">
   <thead>
     <tr>
@@ -26,7 +26,7 @@ month ||= nil
   </tbody>
 </table>
 
-<h2 class="mt-5">Détail</h2>
+<h2 class="mt-5 text-center">Détail</h2>
 <%
 User.ordered.each do |user|
   actions = user.actions.research.ordered
