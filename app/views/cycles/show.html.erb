@@ -1,37 +1,58 @@
 <% content_for :title, @cycle %>
 <% content_for :action_bar do %>
-  <%= link_to "Modifier", edit_cycle_path(@cycle), class: 'btn btn-primary' %>
-  <%= link_to "Supprimer", @cycle, method: :delete, class: 'btn btn-danger' %>
+  <%= link_to "Modifier", edit_cycle_path(@cycle), class: 'btn btn-light' %>
+  <%= link_to "Supprimer", @cycle, method: :delete, class: 'btn btn-outline-danger' %>
 <% end %>
 
+<p class="h4 mb-5">
+  <span class="badge rounded-pill text-bg-light fw-normal border">
+    Cycle <%= @cycle.identifier %>
+  </span>
+</p>
+
 <div class="row mb-5">
-  <div class="col-lg-6">
+  <div class="col-8 col-xl-6">
     <%= sanitize @cycle.description_html %>
   </div>
 </div>
 
 <h2 class="my-4">Notes</h2>
+
+<div class="row mb-5 fw-bold d-print-none">
+  <div class="col-lg-3">
+    Identifiant, personne et date
+  </div>
+  <div class="col-lg-3">
+    À propos de l'action...
+  </div>
+  <div class="col-lg-6">
+    Texte
+  </div>
+</div>
 <% @notes.each do |note| %>
-  <div class="row mb-5">
-    <div class="col-lg-6">
-      <%= l note.created_at.to_date %><br>
-      <%= link_to note.user, note.user %>
+  <div class="row my-3">
+    <div class="col-md-4 col-xl-6">
+      <div class="row">
+        <div class="col-xl-6">
+          <%= link_to "Note #{note.short_id}", edit_action_note_path(note.action, note) %>
+          <p class="text-muted small">
+            <%= link_to note.user, note.user %>
+            le <%= l note.created_at.to_date %><br>
+          </p>
+        </div>
+        <div class="col-xl-6">
+          <%= link_to note.action, note.action %><br>
+          <p class="text-muted small">
+            <%= note.action.kind_label %>
+            le <%= l note.action.occurred_at.to_date %>
+          </p>
+        </div>
+      </div>
     </div>
-    <div class="col-lg-6">
+    <div class="col-md-8 col-xl-6">
       <div class="text-break"><%= sanitize note.text_html %></div>
-      <hr>
-      <div class="text-end">
-        <%= link_to "Modifier",
-                    edit_action_note_path(note.action, note),
-                    class: "btn btn-primary btn-sm" %>
-      </div>
-      <div class="small text-muted">
-        À propos de l'action...<br>
-        <%= link_to note.action, note.action %><br>
-        <%= note.action.kind_label %> le
-        <span class="text-muted small"><%= l note.action.occurred_at.to_date %></span>
-      </div>
     </div>
   </div>
+  <hr>
 <% end %>
 <%= paginate @notes %>

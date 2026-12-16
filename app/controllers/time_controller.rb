@@ -3,7 +3,6 @@ class TimeController < ApplicationController
   
   def index
     @years = Action.years
-    add_breadcrumb "Feuilles de temps"
   end
 
   def year
@@ -26,6 +25,7 @@ class TimeController < ApplicationController
 
   def setup
     breadcrumb
+    add_breadcrumb "Feuilles de temps", time_path
     return unless params.has_key?(:year)
     @year = Date.new params[:year].to_i
     add_breadcrumb @year.year, year_path(@year.year)

@@ -1,6 +1,7 @@
-<footer class="container-fluid my-5 py-5">
+<footer class="container-fluid text-center mt-5 py-2">
+  <p>Carnet de recherche noesya</p>
   <%= link_to 'Déconnexion',
               destroy_user_session_path,
               method: :delete,
-              class: 'text-decoration-none small text-muted' if current_user %>
+              class: 'text-decoration-none small text-muted d-print-none' if current_user %>
 </footer>
