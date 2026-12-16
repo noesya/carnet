@@ -34,7 +34,10 @@
     <div class="col-md-4 col-xl-6">
       <div class="row">
         <div class="col-xl-6">
-          <%= link_to "Note #{note.short_id}", edit_action_note_path(note.action, note) %>
+          <%
+          note_link = note.user == current_user ? edit_action_note_path(note.action, note) : note_path(note)
+          %>
+          <%= link_to "Note #{note.short_id}", note_link %>
           <p class="text-muted small">
             <%= link_to note.user, note.user %>
             le <%= l note.created_at.to_date %><br>

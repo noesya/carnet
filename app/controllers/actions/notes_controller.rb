@@ -1,6 +1,7 @@
 class Actions::NotesController < ApplicationController
   before_action :set_action
   before_action :set_note, only: %i[edit update destroy]
+  include EnsuresOwnNote # après set_note, ensure_own_note lit @note
   before_action :set_cycle, only: :create
 
   def create
@@ -50,6 +51,11 @@ class Actions::NotesController < ApplicationController
   def set_cycle
     @cycle = Cycle.find(params.expect(:cycle_id))
     redirect_to action_path(@action), alert: "Choisissez un cycle actif." if @cycle.nil?
+  end
+
+  # L'édition se fait depuis la page du jour, c'est le contexte de retour.
+  def own_note_denied_target
+    @action_day_path
   end
 
   def breadcrumb
