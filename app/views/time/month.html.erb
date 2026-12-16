@@ -2,27 +2,40 @@
 
 <%
 User.ordered.each do |user|
-  notes = user.notes.during_month(@month).order(:occurred_at)
-  next if notes.none?
-  total_hours = notes.sum(&:duration_in_hours)
+  actions = user.actions
+                .research
+                .during_month(@month)
+                .ordered
+  next if actions.none?
+  total_hours = actions.sum(&:duration_in_hours)
   %>
   <h2><%= user %></h2>
   <table class="table">
     <thead>
       <tr>
         <th>Date</th>
-        <th>Cycle</th>
-        <th>Trace</th>
+        <th>Action</th>
         <th>Durée</th>
+        <th>Traces</th>
       </tr>
     </thead>
     <tbody>
-      <% notes.each do |note| %>
+      <% actions.each do |action| %>
         <tr>
-          <td><%= l note.action.occurred_at.to_date, format: "%d/%m/%Y" %></td>
-          <td><%= note.cycle %></td>
-          <td><%= note %></td>
-          <td><%= note.duration_in_hours %>h</td>
+          <td><%= l action.occurred_at.to_date, format: "%d/%m/%Y" %></td>
+          <td><%= link_to action, action, class: "text-decoration-none" %></td>
+          <td><%= action.duration_in_hours %>h</td>
+          <td>
+            <ul class="list-unstyled">
+            <% action.notes.each do |note| %>
+              <li>
+                Note <%= note.short_id %>
+                <span class="badge rounded-pill text-bg-light border fw-normal">Cycle <%= note.cycle.identifier %></span>
+              </li>
+            <% end %>
+            </ul>
+          </td>
+        </tr>
       <% end %>
     </tbody>
     <tfoot>

@@ -28,6 +28,8 @@ class Note < ApplicationRecord
   belongs_to :action
   belongs_to :cycle
 
+  after_save :mark_action_as_research
+
   validates :user, :action, :cycle, presence: true
   validate :cycle_must_be_active, on: :create
   validate :cycle_must_be_unique, on: :create
@@ -54,10 +56,6 @@ class Note < ApplicationRecord
     markdown.render text.to_s
   end
 
-  def duration_in_hours
-    action.duration_in_hours
-  end
-
   def short_id
     id.split('-').first
   end
@@ -67,6 +65,11 @@ class Note < ApplicationRecord
   end
 
   protected
+
+  def mark_action_as_research
+    return unless text.present?
+    action.update_column(:is_research, true)
+  end
 
   def cycle_must_be_active
     return if cycle.nil? || cycle.active?

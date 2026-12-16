@@ -5,6 +5,7 @@
 #  id                :uuid             not null, primary key
 #  description       :text
 #  duration_in_hours :integer          default(1), not null
+#  is_research       :boolean          default(FALSE), not null
 #  kind              :integer          default("call")
 #  occurred_at       :datetime
 #  title             :string
@@ -56,7 +57,21 @@ class Action < ApplicationRecord
   scope :ordered, -> { order(occurred_at: :desc) }
   scope :on_date, ->(date) { where(occurred_at: date.all_day) }
   scope :on_day, ->(day) { on_date(day.date) }
-
+  scope :research, -> { where(is_research: true) }
+  scope :during_year, -> (year) { 
+    where(
+      'actions.occurred_at >= ? AND actions.occurred_at <= ?',
+      year.beginning_of_year,
+      year.end_of_year
+    )
+  }
+  scope :during_month, -> (month) {
+    where(
+      'actions.occurred_at >= ? AND actions.occurred_at <= ?',
+      month.beginning_of_month,
+      month.end_of_month
+    )
+  }
   def self.kind_options
     kinds.keys.map do |kind|
       label = I18n.t("activerecord.values.action.kind.#{kind}", default: kind.humanize)
