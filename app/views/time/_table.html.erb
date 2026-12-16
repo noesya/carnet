@@ -55,7 +55,7 @@ User.ordered.each do |user|
             <ul class="list-unstyled">
             <% action.notes.each do |note| %>
               <li>
-                <%= link_to edit_action_note_path(action_id: action, id: note) do %>
+                <%= link_to edit_action_note_path(action, note) do %>
                   Note <%= note.short_id %>
                 <% end %>
                 <%= link_to cycle_path(note.cycle) do %>
