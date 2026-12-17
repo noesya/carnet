@@ -26,7 +26,7 @@
             <% if cycle.active || note.present? %>
               <div class="timeline__cycle">
                 <div class="timeline__cycle-head">
-                  <span class="timeline__cycle-title"><%= cycle.title %></span>
+                  <span class="timeline__cycle-title"><%= link_to cycle, cycle %></span>
                   <span class="badge rounded-pill text-bg-light border fw-normal"><%= cycle.identifier %></span>
                   <%= render "notes/edit_or_create", note: note, action: action, cycle: cycle %>
                 </div>

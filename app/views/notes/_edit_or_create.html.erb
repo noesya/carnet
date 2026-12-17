@@ -1,6 +1,6 @@
-<span class="float-end">
+<span>
   <% if note.present? && note.user == current_user %>
-    <%= link_to "Modifier", edit_action_note_path(action, note), class: "btn btn-primary btn-sm" %>
+    <%= link_to "Modifier la note", edit_action_note_path(action, note), class: "btn btn-primary btn-sm" %>
   <% elsif note.blank? %>
     <%= form_with url: action_notes_path(action, cycle_id: cycle.id), method: :post, class: "d-inline" do %>
       <button type="submit" class="btn btn-primary btn-sm">Ajouter une note</button>
