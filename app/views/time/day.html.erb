@@ -2,5 +2,6 @@
 
 <%= render "time/navigation", day: @day %>
 <%= render "time/actions", day: @day, actions: @actions, cycles: @cycles %>
+<%= render "time/navigation", day: @day %>
 
 <%= paginate @actions, theme: "bootstrap-5" %>
