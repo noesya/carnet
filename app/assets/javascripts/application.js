@@ -7,3 +7,4 @@
 //= require application/notyf
 //= require application/note_entry
 //= require application/note_autosave
+//= require application/note_backup

@@ -1,5 +1,9 @@
 <% action = @note.action %>
-<%= simple_form_for @note, url: action_note_path(@action, @note), data: { autosave: "#note_text" } do |f| %>
+<%= simple_form_for @note, url: action_note_path(@action, @note), data: {
+      autosave: "#note_text",
+      local_backup: "#note_text",
+      server_updated_at: @note.updated_at.iso8601
+    } do |f| %>
   <%= f.error_notification %>
 
   <div class="row">
